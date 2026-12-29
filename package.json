@@ -6,35 +6,42 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./MerkleTree": {
+      "types": "./dist/MerkleTree.d.ts",
       "import": "./dist/MerkleTree.js",
-      "require": "./dist/MerkleTree.js",
-      "types": "./dist/MerkleTree.d.ts"
+      "require": "./dist/MerkleTree.js"
     },
     "./UnifiedBinaryTree": {
+      "types": "./dist/UnifiedBinaryTree.d.ts",
       "import": "./dist/UnifiedBinaryTree.js",
-      "require": "./dist/UnifiedBinaryTree.js",
-      "types": "./dist/UnifiedBinaryTree.d.ts"
+      "require": "./dist/UnifiedBinaryTree.js"
     },
     "./MerkleRadixTree": {
+      "types": "./dist/MerkleRadixTree.d.ts",
       "import": "./dist/MerkleRadixTree.js",
-      "require": "./dist/MerkleRadixTree.js",
-      "types": "./dist/MerkleRadixTree.d.ts"
+      "require": "./dist/MerkleRadixTree.js"
     },
     "./IncrementalMerkleTree": {
+      "types": "./dist/IncrementalMerkleTree.d.ts",
       "import": "./dist/IncrementalMerkleTree.js",
-      "require": "./dist/IncrementalMerkleTree.js",
-      "types": "./dist/IncrementalMerkleTree.d.ts"
+      "require": "./dist/IncrementalMerkleTree.js"
     },
     "./MerkleMountainRange": {
+      "types": "./dist/MerkleMountainRange.d.ts",
       "import": "./dist/MerkleMountainRange.js",
-      "require": "./dist/MerkleMountainRange.js",
-      "types": "./dist/MerkleMountainRange.d.ts"
-    }
+      "require": "./dist/MerkleMountainRange.js"
+    },
+    "./MerkleSumTree": {
+      "types": "./dist/MerkleSumTree.d.ts",
+      "import": "./dist/MerkleSumTree.js",
+      "require": "./dist/MerkleSumTree.js"
+    },
+    "./merkletree.js": "./merkletree.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -49,7 +56,7 @@
     "build:browser": "esbuild dist/index.js --bundle --minify --platform=browser --target=es2015 --legal-comments=eof --outfile=merkletree.js",
     "lint": "standardx --fix src/*.ts test/*.js",
     "lint:example": "standardx --fix example/*.js",
-    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --hideGenerator --excludeExternals --excludePrivate --out docs src/index.ts",
+    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --hideGenerator --excludeExternals --excludePrivate --entryPointStrategy expand --out docs src",
     "prepare": "npm run lint && npm run build && npm run build:browser && npm run docs"
   },
   "repository": {

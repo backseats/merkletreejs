@@ -65,11 +65,21 @@ Available on [jsDelivr](https://www.jsdelivr.com/) CDN:
 
 The exported classes will be available on `window` object, e.g. `window.MerkleTree`
 
+The file is ES2015 code, so it needs a browser from 2017 or later. `MerkleSumTree` and `IncrementalMerkleTree` also use `BigInt`.
+
 ## Example
 
 [https://lab.miguelmota.com/merkletreejs](https://lab.miguelmota.com/merkletreejs)
 
 ## Getting started
+
+The default hash function is SHA-256, and `merkletreejs` has no dependencies. The examples here pass a hash function from [crypto-js](https://github.com/brix/crypto-js), which is a separate package:
+
+```bash
+npm install crypto-js
+```
+
+Any function that takes a `Buffer` and returns a `Buffer`, a `Uint8Array` or a hex string also works, for example `sha256` from [@noble/hashes](https://github.com/paulmillr/noble-hashes).
 
 Construct tree, generate proof, and verify proof:
 
@@ -129,7 +139,7 @@ Output:
 
 ## Documentation
 
-See [documentation](docs/classes/_src_merkletree_.merkletree.md) (under [docs/](docs/))
+See [documentation](docs/MerkleTree/classes/MerkleTree.md) (under [docs/](docs/))
 
 ## Test
 

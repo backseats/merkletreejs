@@ -8,7 +8,6 @@ const SHA256 = require('crypto-js/sha256')
 const SHA3 = require('crypto-js/sha3')
 const sha1 = require('sha1')
 const { keccak256: ethCryptoKeccak256 } = require('ethereum-cryptography/keccak')
-const ethjskeccak256 = data => Buffer.from(ethCryptoKeccak256(data))
 const { buildPoseidon } = require('circomlibjs')
 
 const { MerkleTree } = require('../')
@@ -46,7 +45,7 @@ test('sha256 with keccak256 leaves', t => {
 test('sha256 with ethjs-keccak256 leaves', t => {
   t.plan(1)
 
-  const leaves = ['a', 'b', 'c'].map(v => ethjskeccak256(Buffer.from(v)))
+  const leaves = ['a', 'b', 'c'].map(v => keccak256(Buffer.from(v)))
   const tree = new MerkleTree(leaves, sha256)
   t.equal(tree.getHexRoot(), '0x311d2e46f49b15fff8b746b74ad57f2cc9e0d9939fda94387141a2d3fdf187ae')
 })

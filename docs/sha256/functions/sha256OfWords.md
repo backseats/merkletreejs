@@ -8,8 +8,6 @@
 
 > **sha256OfWords**(`words`, `sigBytes`): `Buffer`
 
-Defined in: [sha256.ts:170](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/sha256.ts#L170)
-
 sha256OfWords
 
 ## Parameters

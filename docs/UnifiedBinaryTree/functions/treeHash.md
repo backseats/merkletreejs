@@ -8,8 +8,6 @@
 
 > **treeHash**(`input`, `hashFn`): [`Bytes32`](../type-aliases/Bytes32.md)
 
-Defined in: [UnifiedBinaryTree.ts:71](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L71)
-
 Applies a hash function to input data with proper buffering.
 
 ## Parameters

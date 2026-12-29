@@ -6,8 +6,6 @@
 
 # Class: UnifiedBinaryTree
 
-Defined in: [UnifiedBinaryTree.ts:381](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L381)
-
 Main binary tree implementation that stores key-value pairs.
 Uses a configurable hash function and supports various operations.
 
@@ -25,8 +23,6 @@ const serialized = tree.serialize()
 ### Constructor
 
 > **new UnifiedBinaryTree**(`hashFn`): `UnifiedBinaryTree`
-
-Defined in: [UnifiedBinaryTree.ts:390](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L390)
 
 Creates a new BinaryTree instance with the given hash function.
 
@@ -48,23 +44,17 @@ The hash function to use for key derivation.
 
 > **hashFn**: [`HashFunction`](../type-aliases/HashFunction.md)
 
-Defined in: [UnifiedBinaryTree.ts:383](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L383)
-
 ***
 
 ### root
 
 > **root**: [`BinaryTreeNode`](../type-aliases/BinaryTreeNode.md) = `null`
 
-Defined in: [UnifiedBinaryTree.ts:382](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L382)
-
 ## Methods
 
 ### insert()
 
 > **insert**(`key`, `value`): `void`
-
-Defined in: [UnifiedBinaryTree.ts:415](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L415)
 
 Inserts a key-value pair into the binary tree.
 The key is split into two parts:
@@ -111,8 +101,6 @@ tree.insert(key, value)
 
 > **insertBatch**(`entries`): `void`
 
-Defined in: [UnifiedBinaryTree.ts:725](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L725)
-
 Performs a batch insertion of key-value pairs.
 
 #### Parameters
@@ -132,8 +120,6 @@ An array of objects with 'key' and 'value' properties.
 ### merkelize()
 
 > **merkelize**(): `Buffer`
-
-Defined in: [UnifiedBinaryTree.ts:650](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L650)
 
 Computes the Merkle root of the entire tree.
 The Merkle root is a single 32-byte hash that uniquely represents the entire tree state.
@@ -164,8 +150,6 @@ const root = tree.merkelize()
 ### serialize()
 
 > **serialize**(): `Buffer`
-
-Defined in: [UnifiedBinaryTree.ts:765](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L765)
 
 Serializes the entire tree structure into a JSON Buffer.
 Converts the tree into a format that can be stored or transmitted,
@@ -211,8 +195,6 @@ const newTree = UnifiedBinaryTree.deserialize(serialized, hashFn)
 
 > **update**(`key`, `value`): `void`
 
-Defined in: [UnifiedBinaryTree.ts:715](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L715)
-
 Incrementally updates the value for an existing key.
 For our implementation, update is the same as insert.
 
@@ -239,8 +221,6 @@ A 32-byte value.
 ### deserialize()
 
 > `static` **deserialize**(`data`, `hashFn`): `UnifiedBinaryTree`
-
-Defined in: [UnifiedBinaryTree.ts:830](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L830)
 
 Reconstructs a BinaryTree from its serialized form.
 This is the inverse operation of serialize().

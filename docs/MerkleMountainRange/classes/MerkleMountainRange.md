@@ -6,8 +6,6 @@
 
 # Class: MerkleMountainRange
 
-Defined in: [MerkleMountainRange.ts:8](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L8)
-
 ## Desc
 
 The index of this MMR implementation starts from 1 not 0.
@@ -21,8 +19,6 @@ The index of this MMR implementation starts from 1 not 0.
 ### Constructor
 
 > **new MerkleMountainRange**(`hashFn?`, `leaves?`, `hashLeafFn?`, `peakBaggingFn?`, `hashBranchFn?`): `MerkleMountainRange`
-
-Defined in: [MerkleMountainRange.ts:19](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L19)
 
 #### Parameters
 
@@ -60,15 +56,11 @@ Defined in: [MerkleMountainRange.ts:19](https://github.com/backseats/merkletreej
 
 > **data**: `any` = `{}`
 
-Defined in: [MerkleMountainRange.ts:13](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L13)
-
 ***
 
 ### hashBranchFn
 
 > **hashBranchFn**: `any`
-
-Defined in: [MerkleMountainRange.ts:16](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L16)
 
 ***
 
@@ -76,15 +68,11 @@ Defined in: [MerkleMountainRange.ts:16](https://github.com/backseats/merkletreej
 
 > **hashes**: `any` = `{}`
 
-Defined in: [MerkleMountainRange.ts:12](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L12)
-
 ***
 
 ### hashLeafFn
 
 > **hashLeafFn**: `any`
-
-Defined in: [MerkleMountainRange.ts:14](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L14)
 
 ***
 
@@ -92,15 +80,11 @@ Defined in: [MerkleMountainRange.ts:14](https://github.com/backseats/merkletreej
 
 > **peakBaggingFn**: `any`
 
-Defined in: [MerkleMountainRange.ts:15](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L15)
-
 ***
 
 ### root
 
 > **root**: `Buffer`
-
-Defined in: [MerkleMountainRange.ts:9](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L9)
 
 ***
 
@@ -108,23 +92,17 @@ Defined in: [MerkleMountainRange.ts:9](https://github.com/backseats/merkletreejs
 
 > **size**: `number` = `0`
 
-Defined in: [MerkleMountainRange.ts:10](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L10)
-
 ***
 
 ### width
 
 > **width**: `number` = `0`
 
-Defined in: [MerkleMountainRange.ts:11](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L11)
-
 ## Methods
 
 ### append()
 
 > **append**(`data`): `void`
-
-Defined in: [MerkleMountainRange.ts:36](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L36)
 
 #### Parameters
 
@@ -147,8 +125,6 @@ If you need to retrieve the detail data later, use a map to store them.
 
 > **bigNumberify**(`value`): `BigInt`
 
-Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L266)
-
 #### Parameters
 
 ##### value
@@ -168,8 +144,6 @@ Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:127](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L127)
 
 binarySearch
 
@@ -217,8 +191,6 @@ const index = tree.binarySearch(array, element, Buffer.compare)
 
 > **bufferArrayIncludes**(`bufferArray`, `targetBuffer`): `boolean`
 
-Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L441)
-
 #### Parameters
 
 ##### bufferArray
@@ -242,8 +214,6 @@ Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### bufferify()
 
 > **bufferify**(`value`): `Buffer`
-
-Defined in: [Base.ts:376](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L376)
 
 bufferify
 
@@ -277,8 +247,6 @@ const buf = tree.bufferify('0x1234')
 
 > **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:391](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L391)
-
 bufferifyFn
 
 #### Parameters
@@ -310,8 +278,6 @@ const fn = tree.bufferifyFn((value) => sha256(value))
 ### bufferIndexOf()
 
 > `protected` **bufferIndexOf**(`array`, `element`, `isSorted?`): `number`
-
-Defined in: [Base.ts:54](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L54)
 
 bufferIndexOf
 
@@ -355,8 +321,6 @@ const index = tree.bufferIndexOf(haystack, needle)
 
 > **bufferToHex**(`value`, `withPrefix?`): `string`
 
-Defined in: [Base.ts:345](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L345)
-
 bufferToHex
 
 #### Parameters
@@ -393,8 +357,6 @@ const hexStr = tree.bufferToHex(Buffer.from('A'))
 
 > **getChildren**(`index`): `number`[]
 
-Defined in: [MerkleMountainRange.ts:225](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L225)
-
 #### Parameters
 
 ##### index
@@ -415,8 +377,6 @@ It returns the children when it is a parent node.
 
 > **getHexRoot**(): `any`
 
-Defined in: [MerkleMountainRange.ts:174](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L174)
-
 #### Returns
 
 `any`
@@ -426,8 +386,6 @@ Defined in: [MerkleMountainRange.ts:174](https://github.com/backseats/merkletree
 ### getLeafIndex()
 
 > **getLeafIndex**(`width`): `number`
-
-Defined in: [MerkleMountainRange.ts:96](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L96)
 
 #### Parameters
 
@@ -444,8 +402,6 @@ Defined in: [MerkleMountainRange.ts:96](https://github.com/backseats/merkletreej
 ### getMerkleProof()
 
 > **getMerkleProof**(`index`): `object`
-
-Defined in: [MerkleMountainRange.ts:238](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L238)
 
 #### Parameters
 
@@ -483,8 +439,6 @@ It returns a merkle proof for a leaf. Note that the index starts from 1.
 
 > **getNode**(`index`): `any`
 
-Defined in: [MerkleMountainRange.ts:181](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L181)
-
 #### Parameters
 
 ##### index
@@ -504,8 +458,6 @@ It returns the hash value of a node for the given position. Note that the index 
 ### getPeakIndexes()
 
 > **getPeakIndexes**(`width`): `number`[]
-
-Defined in: [MerkleMountainRange.ts:108](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L108)
 
 #### Parameters
 
@@ -528,8 +480,6 @@ It returns all peaks of the smallest merkle mountain range tree which includes
 
 > **getPeaks**(): `any`[]
 
-Defined in: [MerkleMountainRange.ts:87](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L87)
-
 #### Returns
 
 `any`[]
@@ -539,8 +489,6 @@ Defined in: [MerkleMountainRange.ts:87](https://github.com/backseats/merkletreej
 ### getRoot()
 
 > **getRoot**(): `any`
-
-Defined in: [MerkleMountainRange.ts:170](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L170)
 
 #### Returns
 
@@ -555,8 +503,6 @@ It returns the root value of the tree.
 ### getSize()
 
 > **getSize**(`width`): `number`
-
-Defined in: [MerkleMountainRange.ts:163](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L163)
 
 #### Parameters
 
@@ -577,8 +523,6 @@ It returns the size of the tree.
 ### hashBranch()
 
 > **hashBranch**(`index`, `left`, `right`): `any`
-
-Defined in: [MerkleMountainRange.ts:80](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L80)
 
 #### Parameters
 
@@ -609,8 +553,6 @@ It returns the hash a parent node with hash(M | Left child | Right child)
 
 > **hashLeaf**(`index`, `dataHash`): `any`
 
-Defined in: [MerkleMountainRange.ts:68](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L68)
-
 #### Parameters
 
 ##### index
@@ -636,8 +578,6 @@ It returns the hash of a leaf node with hash(M | DATA )
 
 > **heightAt**(`index`): `number`
 
-Defined in: [MerkleMountainRange.ts:199](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L199)
-
 #### Parameters
 
 ##### index
@@ -657,8 +597,6 @@ It returns the height of the index.
 ### isHexString()
 
 > `protected` **isHexString**(`value`): `boolean`
-
-Defined in: [Base.ts:406](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L406)
 
 isHexString
 
@@ -692,8 +630,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 
 > **isLeaf**(`index`): `boolean`
 
-Defined in: [MerkleMountainRange.ts:218](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L218)
-
 #### Parameters
 
 ##### index
@@ -713,8 +649,6 @@ It returns whether the index is the leaf node or not
 ### linearSearch()
 
 > **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:171](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L171)
 
 linearSearch
 
@@ -762,8 +696,6 @@ const index = tree.linearSearch(array, element, (a, b) => a === b)
 
 > `protected` **log2**(`n`): `number`
 
-Defined in: [Base.ts:416](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L416)
-
 log2
 
 #### Parameters
@@ -790,8 +722,6 @@ Returns the log2 of number.
 
 > **mountainHeight**(`size`): `number`
 
-Defined in: [MerkleMountainRange.ts:188](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L188)
-
 #### Parameters
 
 ##### size
@@ -812,8 +742,6 @@ It returns the height of the highest peak.
 
 > **numOfPeaks**(`width`): `number`
 
-Defined in: [MerkleMountainRange.ts:131](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L131)
-
 #### Parameters
 
 ##### width
@@ -829,8 +757,6 @@ Defined in: [MerkleMountainRange.ts:131](https://github.com/backseats/merkletree
 ### peakBagging()
 
 > **peakBagging**(`width`, `peaks`): `any`
-
-Defined in: [MerkleMountainRange.ts:143](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L143)
 
 #### Parameters
 
@@ -852,8 +778,6 @@ Defined in: [MerkleMountainRange.ts:143](https://github.com/backseats/merkletree
 
 > **peakMapToPeaks**(`width`, `peakMap`): `any`[]
 
-Defined in: [MerkleMountainRange.ts:392](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L392)
-
 #### Parameters
 
 ##### width
@@ -874,8 +798,6 @@ Defined in: [MerkleMountainRange.ts:392](https://github.com/backseats/merkletree
 
 > **peaksToPeakMap**(`width`, `peaks`): `object`
 
-Defined in: [MerkleMountainRange.ts:369](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L369)
-
 #### Parameters
 
 ##### width
@@ -895,8 +817,6 @@ Defined in: [MerkleMountainRange.ts:369](https://github.com/backseats/merkletree
 ### peakUpdate()
 
 > **peakUpdate**(`width`, `prevPeakMap`, `itemHash`): `object`
-
-Defined in: [MerkleMountainRange.ts:409](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L409)
 
 #### Parameters
 
@@ -921,8 +841,6 @@ Defined in: [MerkleMountainRange.ts:409](https://github.com/backseats/merkletree
 ### print()
 
 > **print**(): `void`
-
-Defined in: [Base.ts:38](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L38)
 
 print
 
@@ -949,8 +867,6 @@ tree.print()
 ### rollUp()
 
 > **rollUp**(`root`, `width`, `peaks`, `itemHashes`): `any`
-
-Defined in: [MerkleMountainRange.ts:453](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L453)
 
 #### Parameters
 
@@ -979,8 +895,6 @@ Defined in: [MerkleMountainRange.ts:453](https://github.com/backseats/merkletree
 ### verify()
 
 > **verify**(`root`, `width`, `index`, `value`, `peaks`, `siblings`): `boolean`
-
-Defined in: [MerkleMountainRange.ts:293](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleMountainRange.ts#L293)
 
 #### Parameters
 
@@ -1021,8 +935,6 @@ It returns true when the given params verifies that the given value exists in th
 ### zip()
 
 > `protected` **zip**(`a`, `b`): `any`[][]
-
-Defined in: [Base.ts:433](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L433)
 
 zip
 
@@ -1065,8 +977,6 @@ console.log(zipped) // [ [ 'a', 'A' ], [ 'b', 'B' ] ]
 
 > `static` **bigNumberify**(`value`): `BigInt`
 
-Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L270)
-
 #### Parameters
 
 ##### value
@@ -1086,8 +996,6 @@ Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > `static` **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:80](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L80)
 
 binarySearch
 
@@ -1135,8 +1043,6 @@ const index = MerkleTree.binarySearch(array, element, Buffer.compare)
 
 > `static` **bufferify**(`value`): `Buffer`
 
-Defined in: [Base.ts:186](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L186)
-
 bufferify
 
 #### Parameters
@@ -1169,8 +1075,6 @@ const buf = MerkleTree.bufferify('0x1234')
 
 > `static` **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:227](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L227)
-
 bufferifyFn
 
 #### Parameters
@@ -1202,8 +1106,6 @@ const fn = MerkleTree.bufferifyFn((value) => sha256(value))
 ### bufferToHex()
 
 > `static` **bufferToHex**(`value`, `withPrefix?`): `string`
-
-Defined in: [Base.ts:359](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L359)
 
 bufferToHex
 
@@ -1241,8 +1143,6 @@ const hexStr = MerkleTree.bufferToHex(Buffer.from('A'))
 
 > `static` **hexZeroPad**(`hexStr`, `length`): `string`
 
-Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L437)
-
 #### Parameters
 
 ##### hexStr
@@ -1266,8 +1166,6 @@ Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### isHexString()
 
 > `static` **isHexString**(`v`): `boolean`
-
-Defined in: [Base.ts:317](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L317)
 
 isHexString
 
@@ -1300,8 +1198,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 ### linearSearch()
 
 > `static` **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:148](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L148)
 
 linearSearch
 
@@ -1348,8 +1244,6 @@ const index = MerkleTree.linearSearch(array, element, (a, b) => a === b)
 ### print()
 
 > `static` **print**(`tree`): `void`
-
-Defined in: [Base.ts:331](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L331)
 
 print
 

@@ -6,8 +6,6 @@
 
 # Class: MerkleRadixTree
 
-Defined in: [MerkleRadixTree.ts:47](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L47)
-
 ## Extends
 
 - [`Base`](../../Base/classes/Base.md)
@@ -17,8 +15,6 @@ Defined in: [MerkleRadixTree.ts:47](https://github.com/backseats/merkletreejs/bl
 ### Constructor
 
 > **new MerkleRadixTree**(`hashFn`): `MerkleRadixTree`
-
-Defined in: [MerkleRadixTree.ts:51](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L51)
 
 #### Parameters
 
@@ -40,23 +36,17 @@ Defined in: [MerkleRadixTree.ts:51](https://github.com/backseats/merkletreejs/bl
 
 > **hashFn**: `THashFn`
 
-Defined in: [MerkleRadixTree.ts:49](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L49)
-
 ***
 
 ### root
 
 > **root**: `MerkleRadixNode`
 
-Defined in: [MerkleRadixTree.ts:48](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L48)
-
 ## Methods
 
 ### bigNumberify()
 
 > **bigNumberify**(`value`): `BigInt`
-
-Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L266)
 
 #### Parameters
 
@@ -77,8 +67,6 @@ Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:127](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L127)
 
 binarySearch
 
@@ -126,8 +114,6 @@ const index = tree.binarySearch(array, element, Buffer.compare)
 
 > **bufferArrayIncludes**(`bufferArray`, `targetBuffer`): `boolean`
 
-Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L441)
-
 #### Parameters
 
 ##### bufferArray
@@ -151,8 +137,6 @@ Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### bufferify()
 
 > **bufferify**(`value`): `Buffer`
-
-Defined in: [Base.ts:376](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L376)
 
 bufferify
 
@@ -186,8 +170,6 @@ const buf = tree.bufferify('0x1234')
 
 > **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:391](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L391)
-
 bufferifyFn
 
 #### Parameters
@@ -219,8 +201,6 @@ const fn = tree.bufferifyFn((value) => sha256(value))
 ### bufferIndexOf()
 
 > `protected` **bufferIndexOf**(`array`, `element`, `isSorted?`): `number`
-
-Defined in: [Base.ts:54](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L54)
 
 bufferIndexOf
 
@@ -264,8 +244,6 @@ const index = tree.bufferIndexOf(haystack, needle)
 
 > **bufferToHex**(`value`, `withPrefix?`): `string`
 
-Defined in: [Base.ts:345](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L345)
-
 bufferToHex
 
 #### Parameters
@@ -302,8 +280,6 @@ const hexStr = tree.bufferToHex(Buffer.from('A'))
 
 > **generateProof**(`key`): `any`[]
 
-Defined in: [MerkleRadixTree.ts:132](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L132)
-
 #### Parameters
 
 ##### key
@@ -319,8 +295,6 @@ Defined in: [MerkleRadixTree.ts:132](https://github.com/backseats/merkletreejs/b
 ### insert()
 
 > **insert**(`key`, `value`): `void`
-
-Defined in: [MerkleRadixTree.ts:57](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L57)
 
 #### Parameters
 
@@ -341,8 +315,6 @@ Defined in: [MerkleRadixTree.ts:57](https://github.com/backseats/merkletreejs/bl
 ### isHexString()
 
 > `protected` **isHexString**(`value`): `boolean`
-
-Defined in: [Base.ts:406](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L406)
 
 isHexString
 
@@ -375,8 +347,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 ### linearSearch()
 
 > **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:171](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L171)
 
 linearSearch
 
@@ -424,8 +394,6 @@ const index = tree.linearSearch(array, element, (a, b) => a === b)
 
 > `protected` **log2**(`n`): `number`
 
-Defined in: [Base.ts:416](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L416)
-
 log2
 
 #### Parameters
@@ -452,8 +420,6 @@ Returns the log2 of number.
 
 > **lookup**(`key`): `TValue`
 
-Defined in: [MerkleRadixTree.ts:101](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L101)
-
 #### Parameters
 
 ##### key
@@ -469,8 +435,6 @@ Defined in: [MerkleRadixTree.ts:101](https://github.com/backseats/merkletreejs/b
 ### print()
 
 > **print**(): `void`
-
-Defined in: [Base.ts:38](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L38)
 
 print
 
@@ -498,8 +462,6 @@ tree.print()
 
 > **verifyProof**(`proof`, `rootHash`): `boolean`
 
-Defined in: [MerkleRadixTree.ts:179](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleRadixTree.ts#L179)
-
 #### Parameters
 
 ##### proof
@@ -519,8 +481,6 @@ Defined in: [MerkleRadixTree.ts:179](https://github.com/backseats/merkletreejs/b
 ### zip()
 
 > `protected` **zip**(`a`, `b`): `any`[][]
-
-Defined in: [Base.ts:433](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L433)
 
 zip
 
@@ -563,8 +523,6 @@ console.log(zipped) // [ [ 'a', 'A' ], [ 'b', 'B' ] ]
 
 > `static` **bigNumberify**(`value`): `BigInt`
 
-Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L270)
-
 #### Parameters
 
 ##### value
@@ -584,8 +542,6 @@ Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > `static` **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:80](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L80)
 
 binarySearch
 
@@ -633,8 +589,6 @@ const index = MerkleTree.binarySearch(array, element, Buffer.compare)
 
 > `static` **bufferify**(`value`): `Buffer`
 
-Defined in: [Base.ts:186](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L186)
-
 bufferify
 
 #### Parameters
@@ -667,8 +621,6 @@ const buf = MerkleTree.bufferify('0x1234')
 
 > `static` **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:227](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L227)
-
 bufferifyFn
 
 #### Parameters
@@ -700,8 +652,6 @@ const fn = MerkleTree.bufferifyFn((value) => sha256(value))
 ### bufferToHex()
 
 > `static` **bufferToHex**(`value`, `withPrefix?`): `string`
-
-Defined in: [Base.ts:359](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L359)
 
 bufferToHex
 
@@ -739,8 +689,6 @@ const hexStr = MerkleTree.bufferToHex(Buffer.from('A'))
 
 > `static` **hexZeroPad**(`hexStr`, `length`): `string`
 
-Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L437)
-
 #### Parameters
 
 ##### hexStr
@@ -764,8 +712,6 @@ Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### isHexString()
 
 > `static` **isHexString**(`v`): `boolean`
-
-Defined in: [Base.ts:317](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L317)
 
 isHexString
 
@@ -798,8 +744,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 ### linearSearch()
 
 > `static` **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:148](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L148)
 
 linearSearch
 
@@ -846,8 +790,6 @@ const index = MerkleTree.linearSearch(array, element, (a, b) => a === b)
 ### print()
 
 > `static` **print**(`tree`): `void`
-
-Defined in: [Base.ts:331](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L331)
 
 print
 

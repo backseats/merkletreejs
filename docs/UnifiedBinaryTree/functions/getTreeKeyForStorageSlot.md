@@ -8,8 +8,6 @@
 
 > **getTreeKeyForStorageSlot**(`address`, `storageKey`, `hashFn`): [`Address32`](../type-aliases/Address32.md)
 
-Defined in: [UnifiedBinaryTree.ts:180](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L180)
-
 Derives a tree key for a storage slot in a contract's storage.
 Handles two types of storage:
 1. Header storage (slots 0-63): Used for contract metadata and special storage

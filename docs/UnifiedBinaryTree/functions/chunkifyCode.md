@@ -8,8 +8,6 @@
 
 > **chunkifyCode**(`code`): [`Bytes32`](../type-aliases/Bytes32.md)[]
 
-Defined in: [UnifiedBinaryTree.ts:245](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L245)
-
 Splits EVM bytecode into 31-byte chunks with metadata.
 Each chunk is prefixed with a byte indicating the number of bytes
 that are part of PUSH data in the next chunk.

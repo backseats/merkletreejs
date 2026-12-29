@@ -6,8 +6,6 @@
 
 # Class: MerkleTree
 
-Defined in: [MerkleTree.ts:61](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L61)
-
 **`Namespace`**
 
 Class reprensenting a Merkle Tree
@@ -22,8 +20,6 @@ Class reprensenting a Merkle Tree
 ### Constructor
 
 > **new MerkleTree**(`leaves`, `hashFn?`, `options?`): `MerkleTree`
-
-Defined in: [MerkleTree.ts:107](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L107)
 
 #### Parameters
 
@@ -79,8 +75,6 @@ const tree = new MerkleTree(leaves, sha256)
 
 > **addLeaf**(`leaf`, `shouldHash?`): `void`
 
-Defined in: [MerkleTree.ts:335](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L335)
-
 addLeaf
 
 #### Parameters
@@ -112,8 +106,6 @@ tree.addLeaf(newLeaf)
 ### addLeaves()
 
 > **addLeaves**(`leaves`, `shouldHash?`): `void`
-
-Defined in: [MerkleTree.ts:378](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L378)
 
 addLeaves
 
@@ -147,8 +139,6 @@ tree.addLeaves(newLeaves)
 
 > **bigNumberify**(`value`): `BigInt`
 
-Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L266)
-
 #### Parameters
 
 ##### value
@@ -168,8 +158,6 @@ Defined in: [Base.ts:266](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:127](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L127)
 
 binarySearch
 
@@ -217,8 +205,6 @@ const index = tree.binarySearch(array, element, Buffer.compare)
 
 > **bufferArrayIncludes**(`bufferArray`, `targetBuffer`): `boolean`
 
-Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L441)
-
 #### Parameters
 
 ##### bufferArray
@@ -242,8 +228,6 @@ Defined in: [Base.ts:441](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### bufferify()
 
 > **bufferify**(`value`): `Buffer`
-
-Defined in: [Base.ts:376](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L376)
 
 bufferify
 
@@ -277,8 +261,6 @@ const buf = tree.bufferify('0x1234')
 
 > **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:391](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L391)
-
 bufferifyFn
 
 #### Parameters
@@ -310,8 +292,6 @@ const fn = tree.bufferifyFn((value) => sha256(value))
 ### bufferIndexOf()
 
 > `protected` **bufferIndexOf**(`array`, `element`, `isSorted?`): `number`
-
-Defined in: [Base.ts:54](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L54)
 
 bufferIndexOf
 
@@ -355,8 +335,6 @@ const index = tree.bufferIndexOf(haystack, needle)
 
 > **bufferToHex**(`value`, `withPrefix?`): `string`
 
-Defined in: [Base.ts:345](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L345)
-
 bufferToHex
 
 #### Parameters
@@ -393,8 +371,6 @@ const hexStr = tree.bufferToHex(Buffer.from('A'))
 
 > **getDepth**(): `number`
 
-Defined in: [MerkleTree.ts:1757](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1757)
-
 getDepth
 
 #### Returns
@@ -416,8 +392,6 @@ const depth = tree.getDepth()
 ### getHexLayers()
 
 > **getHexLayers**(): `string`[][]
-
-Defined in: [MerkleTree.ts:725](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L725)
 
 getHexLayers
 
@@ -441,8 +415,6 @@ const layers = tree.getHexLayers()
 
 > **getHexLayersFlat**(): `string`[]
 
-Defined in: [MerkleTree.ts:771](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L771)
-
 getHexLayersFlat
 
 #### Returns
@@ -464,8 +436,6 @@ const layers = tree.getHexLayersFlat()
 ### getHexLeaf()
 
 > **getHexLeaf**(`index`): `string`
-
-Defined in: [MerkleTree.ts:529](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L529)
 
 getHexLeaf
 
@@ -495,8 +465,6 @@ const leaf = tree.getHexLeaf(1)
 
 > **getHexLeaves**(): `string`[]
 
-Defined in: [MerkleTree.ts:653](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L653)
-
 getHexLeaves
 
 #### Returns
@@ -518,8 +486,6 @@ const leaves = tree.getHexLeaves()
 ### getHexMultiProof()
 
 > **getHexMultiProof**(`tree`, `indices`): `string`[]
-
-Defined in: [MerkleTree.ts:1375](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1375)
 
 getHexMultiProof
 
@@ -557,8 +523,6 @@ const proof = tree.getHexMultiProof(indices)
 ### getHexProof()
 
 > **getHexProof**(`leaf`, `index?`): `string`[]
-
-Defined in: [MerkleTree.ts:935](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L935)
 
 getHexProof
 
@@ -599,8 +563,6 @@ const proof = tree.getHexProof(leaves[2])
 
 > **getHexProofs**(): `string`[]
 
-Defined in: [MerkleTree.ts:1020](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1020)
-
 getHexProofs
 
 #### Returns
@@ -625,8 +587,6 @@ const proofs = tree.getHexProofs()
 
 > **getHexRoot**(): `string`
 
-Defined in: [MerkleTree.ts:814](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L814)
-
 getHexRoot
 
 #### Returns
@@ -648,8 +608,6 @@ const root = tree.getHexRoot()
 ### getLayerCount()
 
 > **getLayerCount**(): `number`
-
-Defined in: [MerkleTree.ts:784](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L784)
 
 getLayerCount
 
@@ -673,8 +631,6 @@ const count = tree.getLayerCount()
 
 > **getLayers**(): `Buffer`\<`ArrayBufferLike`\>[][]
 
-Defined in: [MerkleTree.ts:711](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L711)
-
 getLayers
 
 #### Returns
@@ -696,8 +652,6 @@ const layers = tree.getLayers()
 ### getLayersAsObject()
 
 > **getLayersAsObject**(): `any`
-
-Defined in: [MerkleTree.ts:1769](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1769)
 
 getLayersAsObject
 
@@ -721,8 +675,6 @@ const layersObj = tree.getLayersAsObject()
 
 > **getLayersFlat**(): `Buffer`\<`ArrayBufferLike`\>[]
 
-Defined in: [MerkleTree.ts:746](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L746)
-
 getLayersFlat
 
 #### Returns
@@ -744,8 +696,6 @@ const layers = tree.getLayersFlat()
 ### getLeaf()
 
 > **getLeaf**(`index`): `Buffer`
-
-Defined in: [MerkleTree.ts:511](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L511)
 
 getLeaf
 
@@ -775,8 +725,6 @@ const leaf = tree.getLeaf(1)
 
 > **getLeafCount**(): `number`
 
-Defined in: [MerkleTree.ts:640](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L640)
-
 getLeafCount
 
 #### Returns
@@ -798,8 +746,6 @@ const count = tree.getLeafCount()
 ### getLeafIndex()
 
 > **getLeafIndex**(`target`): `number`
-
-Defined in: [MerkleTree.ts:544](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L544)
 
 getLeafIndex
 
@@ -830,8 +776,6 @@ const index = tree.getLeafIndex(leaf)
 
 > **getLeaves**(`values?`): `Buffer`\<`ArrayBufferLike`\>[]
 
-Defined in: [MerkleTree.ts:433](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L433)
-
 getLeaves
 
 #### Parameters
@@ -859,8 +803,6 @@ const leaves = tree.getLeaves()
 ### getMultiProof()
 
 > **getMultiProof**(`tree?`, `indices?`): `Buffer`\<`ArrayBufferLike`\>[]
-
-Defined in: [MerkleTree.ts:1255](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1255)
 
 getMultiProof
 
@@ -898,8 +840,6 @@ const proof = tree.getMultiProof(indices)
 ### getOptions()
 
 > **getOptions**(): `object`
-
-Defined in: [MerkleTree.ts:157](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L157)
 
 #### Returns
 
@@ -943,8 +883,6 @@ Defined in: [MerkleTree.ts:157](https://github.com/backseats/merkletreejs/blob/c
 
 > **getPositionalHexProof**(`leaf`, `index?`): (`string` \| `number`)[][]
 
-Defined in: [MerkleTree.ts:1036](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1036)
-
 getPositionalHexProof
 
 #### Parameters
@@ -983,8 +921,6 @@ const proof = tree.getPositionalHexProof(leaves[2])
 ### getProof()
 
 > **getProof**(`leaf`, `index?`): `object`[]
-
-Defined in: [MerkleTree.ts:838](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L838)
 
 getProof
 
@@ -1032,8 +968,6 @@ const proof = tree.getProof(leaves[2], 2)
 
 > **getProofFlags**(`leaves`, `proofs`): `boolean`[]
 
-Defined in: [MerkleTree.ts:1393](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1393)
-
 getProofFlags
 
 #### Parameters
@@ -1070,8 +1004,6 @@ const proofFlags = tree.getProofFlags(leaves, proof)
 ### getProofIndices()
 
 > **getProofIndices**(`treeIndices`, `depth`): `number`[]
-
-Defined in: [MerkleTree.ts:1164](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1164)
 
 getProofIndices
 
@@ -1112,8 +1044,6 @@ console.log(proofIndices) // [ 23, 20, 19, 8, 3 ]
 
 > **getProofs**(): `any`[]
 
-Defined in: [MerkleTree.ts:956](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L956)
-
 getProofs
 
 #### Returns
@@ -1144,8 +1074,6 @@ const proofs = tree.getProofs()
 ### getProofsDFS()
 
 > **getProofsDFS**(`currentLayer`, `index`, `proof`, `proofs`): `any`[]
-
-Defined in: [MerkleTree.ts:982](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L982)
 
 getProofsDFS
 
@@ -1199,8 +1127,6 @@ const proof = tree.getProofsDFS(layers, index, proof, proofs)
 
 > **getRoot**(): `Buffer`
 
-Defined in: [MerkleTree.ts:797](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L797)
-
 getRoot
 
 #### Returns
@@ -1222,8 +1148,6 @@ const root = tree.getRoot()
 ### isHexString()
 
 > `protected` **isHexString**(`value`): `boolean`
-
-Defined in: [Base.ts:406](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L406)
 
 isHexString
 
@@ -1257,8 +1181,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 
 > **isUnevenTree**(`treeLayers?`): `boolean`
 
-Defined in: [MerkleTree.ts:1906](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1906)
-
 #### Parameters
 
 ##### treeLayers?
@@ -1275,8 +1197,6 @@ Defined in: [MerkleTree.ts:1906](https://github.com/backseats/merkletreejs/blob/
 
 > **isValidLeafIndex**(`idx`): `boolean`
 
-Defined in: [MerkleTree.ts:1915](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1915)
-
 #### Parameters
 
 ##### idx
@@ -1292,8 +1212,6 @@ Defined in: [MerkleTree.ts:1915](https://github.com/backseats/merkletreejs/blob/
 ### linearSearch()
 
 > **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:171](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L171)
 
 linearSearch
 
@@ -1341,8 +1259,6 @@ const index = tree.linearSearch(array, element, (a, b) => a === b)
 
 > `protected` **log2**(`n`): `number`
 
-Defined in: [Base.ts:416](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L416)
-
 log2
 
 #### Parameters
@@ -1368,8 +1284,6 @@ Returns the log2 of number.
 ### print()
 
 > **print**(): `void`
-
-Defined in: [Base.ts:38](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L38)
 
 print
 
@@ -1397,8 +1311,6 @@ tree.print()
 
 > **removeLeaf**(`index`): `Buffer`
 
-Defined in: [MerkleTree.ts:462](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L462)
-
 #### Parameters
 
 ##### index
@@ -1414,8 +1326,6 @@ Defined in: [MerkleTree.ts:462](https://github.com/backseats/merkletreejs/blob/c
 ### resetTree()
 
 > **resetTree**(): `void`
-
-Defined in: [MerkleTree.ts:1849](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1849)
 
 resetTree
 
@@ -1439,8 +1349,6 @@ tree.resetTree()
 
 > **toString**(): `string`
 
-Defined in: [MerkleTree.ts:1902](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1902)
-
 toString
 
 #### Returns
@@ -1463,8 +1371,6 @@ console.log(tree.toString())
 
 > `protected` **toTreeString**(): `string`
 
-Defined in: [MerkleTree.ts:1889](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1889)
-
 toTreeString
 
 #### Returns
@@ -1486,8 +1392,6 @@ console.log(tree.toTreeString())
 ### updateLeaf()
 
 > **updateLeaf**(`index`, `value`, `shouldHash?`): `void`
-
-Defined in: [MerkleTree.ts:477](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L477)
 
 #### Parameters
 
@@ -1512,8 +1416,6 @@ Defined in: [MerkleTree.ts:477](https://github.com/backseats/merkletreejs/blob/c
 ### verify()
 
 > **verify**(`proof`, `targetNode`, `root`): `boolean`
-
-Defined in: [MerkleTree.ts:1461](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1461)
 
 verify
 
@@ -1560,8 +1462,6 @@ const verified = tree.verify(proof, leaves[2], root)
 ### verifyMultiProof()
 
 > **verifyMultiProof**(`root`, `proofIndices`, `proofLeaves`, `leavesCount`, `proof`): `boolean`
-
-Defined in: [MerkleTree.ts:1548](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1548)
 
 verifyMultiProof
 
@@ -1624,8 +1524,6 @@ const verified = tree.verifyMultiProof(root, proofIndices, proofLeaves, leavesCo
 
 > **verifyMultiProofWithFlags**(`root`, `leaves`, `proofs`, `proofFlag`): `boolean`
 
-Defined in: [MerkleTree.ts:1672](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1672)
-
 #### Parameters
 
 ##### root
@@ -1653,8 +1551,6 @@ Defined in: [MerkleTree.ts:1672](https://github.com/backseats/merkletreejs/blob/
 ### zip()
 
 > `protected` **zip**(`a`, `b`): `any`[][]
-
-Defined in: [Base.ts:433](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L433)
 
 zip
 
@@ -1697,8 +1593,6 @@ console.log(zipped) // [ [ 'a', 'A' ], [ 'b', 'B' ] ]
 
 > `static` **bigNumberify**(`value`): `BigInt`
 
-Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L270)
-
 #### Parameters
 
 ##### value
@@ -1718,8 +1612,6 @@ Defined in: [Base.ts:270](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### binarySearch()
 
 > `static` **binarySearch**(`array`, `element`, `compareFunction`): `number`
-
-Defined in: [Base.ts:80](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L80)
 
 binarySearch
 
@@ -1767,8 +1659,6 @@ const index = MerkleTree.binarySearch(array, element, Buffer.compare)
 
 > `static` **bufferify**(`value`): `Buffer`
 
-Defined in: [Base.ts:186](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L186)
-
 bufferify
 
 #### Parameters
@@ -1801,8 +1691,6 @@ const buf = MerkleTree.bufferify('0x1234')
 
 > `static` **bufferifyFn**(`f`): `any`
 
-Defined in: [Base.ts:227](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L227)
-
 bufferifyFn
 
 #### Parameters
@@ -1834,8 +1722,6 @@ const fn = MerkleTree.bufferifyFn((value) => sha256(value))
 ### bufferToHex()
 
 > `static` **bufferToHex**(`value`, `withPrefix?`): `string`
-
-Defined in: [Base.ts:359](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L359)
 
 bufferToHex
 
@@ -1872,8 +1758,6 @@ const hexStr = MerkleTree.bufferToHex(Buffer.from('A'))
 ### getMultiProof()
 
 > `static` **getMultiProof**(`tree`, `indices`): `Buffer`\<`ArrayBufferLike`\>[]
-
-Defined in: [MerkleTree.ts:1836](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1836)
 
 getMultiProof
 
@@ -1915,8 +1799,6 @@ const proof = MerkleTree.getMultiProof(flatTree, indices)
 
 > `static` **hexZeroPad**(`hexStr`, `length`): `string`
 
-Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L437)
-
 #### Parameters
 
 ##### hexStr
@@ -1940,8 +1822,6 @@ Defined in: [Base.ts:437](https://github.com/backseats/merkletreejs/blob/c3ee9d3
 ### isHexString()
 
 > `static` **isHexString**(`v`): `boolean`
-
-Defined in: [Base.ts:317](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L317)
 
 isHexString
 
@@ -1974,8 +1854,6 @@ console.log(MerkleTree.isHexString('0x1234'))
 ### linearSearch()
 
 > `static` **linearSearch**(`array`, `element`, `eqChecker`): `number`
-
-Defined in: [Base.ts:148](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L148)
 
 linearSearch
 
@@ -2023,8 +1901,6 @@ const index = MerkleTree.linearSearch(array, element, (a, b) => a === b)
 
 > `static` **marshalLeaves**(`leaves`): `string`
 
-Defined in: [MerkleTree.ts:667](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L667)
-
 marshalLeaves
 
 #### Parameters
@@ -2054,8 +1930,6 @@ const jsonStr = MerkleTree.marshalLeaves(leaves)
 ### marshalProof()
 
 > `static` **marshalProof**(`proof`): `string`
-
-Defined in: [MerkleTree.ts:1055](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1055)
 
 marshalProof
 
@@ -2089,8 +1963,6 @@ const jsonStr = MerkleTree.marshalProof(proof)
 
 > `static` **marshalTree**(`tree`): `string`
 
-Defined in: [MerkleTree.ts:1116](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1116)
-
 #### Parameters
 
 ##### tree
@@ -2106,8 +1978,6 @@ Defined in: [MerkleTree.ts:1116](https://github.com/backseats/merkletreejs/blob/
 ### print()
 
 > `static` **print**(`tree`): `void`
-
-Defined in: [Base.ts:331](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L331)
 
 print
 
@@ -2143,8 +2013,6 @@ MerkleTree.print(tree)
 
 > `static` **unmarshalLeaves**(`jsonStr`): `Buffer`\<`ArrayBufferLike`\>[]
 
-Defined in: [MerkleTree.ts:681](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L681)
-
 unmarshalLeaves
 
 #### Parameters
@@ -2174,8 +2042,6 @@ const leaves = MerkleTree.unmarshalLeaves(jsonStr)
 ### unmarshalProof()
 
 > `static` **unmarshalProof**(`jsonStr`): `any`[]
-
-Defined in: [MerkleTree.ts:1084](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1084)
 
 unmarshalProof
 
@@ -2207,8 +2073,6 @@ const proof = MerkleTree.unmarshalProof(jsonStr)
 
 > `static` **unmarshalTree**(`jsonStr`, `hashFn?`, `options?`): `MerkleTree`
 
-Defined in: [MerkleTree.ts:1130](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1130)
-
 #### Parameters
 
 ##### jsonStr
@@ -2232,8 +2096,6 @@ Defined in: [MerkleTree.ts:1130](https://github.com/backseats/merkletreejs/blob/
 ### verify()
 
 > `static` **verify**(`proof`, `targetNode`, `root`, `hashFn?`, `options?`): `boolean`
-
-Defined in: [MerkleTree.ts:1817](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/MerkleTree.ts#L1817)
 
 verify
 

@@ -8,8 +8,6 @@
 
 > **defaultHashFn**(`value`): `Buffer`
 
-Defined in: [Base.ts:14](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/Base.ts#L14)
-
 defaultHashFn
 
 ## Parameters

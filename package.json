@@ -1,6 +1,6 @@
 {
   "name": "merkletreejs",
-  "version": "0.6.0",
+  "version": "0.7.5",
   "description": "Construct Merkle Trees and verify proofs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -56,7 +56,7 @@
     "build:browser": "esbuild dist/index.js --bundle --minify --platform=browser --target=es2015 --legal-comments=eof --outfile=merkletree.js",
     "lint": "standardx --fix src/*.ts test/*.js",
     "lint:example": "standardx --fix example/*.js",
-    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --hideGenerator --excludeExternals --excludePrivate --entryPointStrategy expand --out docs src",
+    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --disableSources --hideGenerator --excludeExternals --excludePrivate --entryPointStrategy expand --out docs src",
     "prepare": "npm run lint && npm run build && npm run build:browser && npm run docs"
   },
   "repository": {

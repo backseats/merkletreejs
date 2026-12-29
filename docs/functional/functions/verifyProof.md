@@ -8,8 +8,6 @@
 
 > **verifyProof**(`proof`, `leaf`, `root`, `hashFn?`, `options?`): `boolean`
 
-Defined in: [functional.ts:120](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/functional.ts#L120)
-
 Verifies a proof against a root and target leaf
 
 ## Parameters

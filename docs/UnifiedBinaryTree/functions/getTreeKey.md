@@ -8,8 +8,6 @@
 
 > **getTreeKey**(`address`, `treeIndex`, `subIndex`, `hashFn`): [`Address32`](../type-aliases/Address32.md)
 
-Defined in: [UnifiedBinaryTree.ts:99](https://github.com/backseats/merkletreejs/blob/c3ee9d30bb4b6718673ba0e5a937a92406124643/src/UnifiedBinaryTree.ts#L99)
-
 Derives a tree key from an address and indices using a hash function.
 Used to generate unique keys for different parts of the tree structure.
 The resulting key is composed of a 31-byte stem (derived from address and treeIndex)

@@ -18,6 +18,8 @@ A space-efficient tree data structure that combines the benefits of a radix tree
 npm install merkletreejs
 ```
 
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
+
 ## Quick Start
 
 ```typescript

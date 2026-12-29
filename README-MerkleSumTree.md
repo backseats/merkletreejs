@@ -18,6 +18,8 @@ A specialized Merkle tree implementation that maintains sums of ranges, enabling
 npm install merkletreejs
 ```
 
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
+
 ## Quick Start
 
 ```typescript
@@ -404,6 +406,7 @@ tree.buckets.forEach((bucket, i) => {
 ## Performance Considerations
 
 - **Range Continuity**: Ensure ranges are consecutive to avoid validation errors
+- **At least one leaf**: The constructor throws for an empty list of leaves
 - **Data Size**: Large data in leaves affects hash computation time
 - **Proof Size**: Proof size is logarithmic with respect to number of leaves
 - **BigInt Operations**: Use BigInt for large range values to avoid overflow

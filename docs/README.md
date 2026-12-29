@@ -26,6 +26,8 @@
 - [Getting started](#Getting-started)
 - [Diagrams](#diagrams)
 - [Documentation](#documentation)
+- [Formal verification](#formal-verification)
+- [Third-party code](#third-party-code)
 - [Test](#test)
 - [FAQ](#faq)
 - [Notes](#notes)
@@ -143,6 +145,14 @@ Output:
 ## Documentation
 
 See [documentation](docs/MerkleTree/classes/MerkleTree.md) (under [docs/](docs/))
+
+## Formal verification
+
+[formal/](_media/formal) holds TLA+ proofs that `verify` and `verifyMultiProofWithFlags` accept only real proofs, and TLA+ checks of the SHA-256 block loop. [formal/README.md](_media/README.md) says what they cover and what they assume.
+
+## Third-party code
+
+The package has no dependencies. It includes code from `@noble/hashes`, `crypto-js` and `treeify`. See [THIRD_PARTY_NOTICES.md](_media/THIRD_PARTY_NOTICES.md).
 
 ## Test
 

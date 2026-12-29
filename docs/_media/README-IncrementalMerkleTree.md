@@ -19,6 +19,8 @@ A fixed-depth Merkle tree implementation optimized for scenarios where you know 
 npm install merkletreejs
 ```
 
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
+
 ## Quick Start
 
 ```typescript
@@ -163,7 +165,7 @@ const arity = tree.getArity()
 Returns the maximum number of leaves the tree can hold.
 
 ```typescript
-const maxLeaves = tree.getMaxLeaves() // depth^arity
+const maxLeaves = tree.getMaxLeaves() // arity ** depth
 ```
 
 #### `getLeaves()`

@@ -7,7 +7,7 @@ A functional programming interface for merkletreejs that provides an intuitive, 
 - **Functional API**: Intuitive, functional interface inspired by viem
 - **Type Safety**: Full TypeScript support with proper type definitions
 - **Flexible Input**: Accepts strings, buffers, objects, and numbers as leaves
-- **Multiple Hash Functions**: Built-in support for SHA256 (default), keccak256, and custom hash functions
+- **Multiple Hash Functions**: SHA256 by default, or any hash function you pass, such as keccak256
 - **Proof Generation**: Easy proof creation and verification
 - **Tree Manipulation**: Add, remove, and update leaves
 - **Serialization**: Marshal/unmarshal trees and proofs to JSON

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer'
 import Base from './Base'
 
 type TValue = Buffer | BigInt | string | number | null | undefined

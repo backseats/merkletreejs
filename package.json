@@ -1,54 +1,62 @@
 {
   "name": "merkletreejs",
-  "version": "0.7.0",
+  "version": "0.6.0",
   "description": "Construct Merkle Trees and verify proofs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./MerkleTree": {
+      "types": "./dist/MerkleTree.d.ts",
       "import": "./dist/MerkleTree.js",
-      "require": "./dist/MerkleTree.js",
-      "types": "./dist/MerkleTree.d.ts"
+      "require": "./dist/MerkleTree.js"
     },
     "./UnifiedBinaryTree": {
+      "types": "./dist/UnifiedBinaryTree.d.ts",
       "import": "./dist/UnifiedBinaryTree.js",
-      "require": "./dist/UnifiedBinaryTree.js",
-      "types": "./dist/UnifiedBinaryTree.d.ts"
+      "require": "./dist/UnifiedBinaryTree.js"
     },
     "./MerkleRadixTree": {
+      "types": "./dist/MerkleRadixTree.d.ts",
       "import": "./dist/MerkleRadixTree.js",
-      "require": "./dist/MerkleRadixTree.js",
-      "types": "./dist/MerkleRadixTree.d.ts"
+      "require": "./dist/MerkleRadixTree.js"
     },
     "./IncrementalMerkleTree": {
+      "types": "./dist/IncrementalMerkleTree.d.ts",
       "import": "./dist/IncrementalMerkleTree.js",
-      "require": "./dist/IncrementalMerkleTree.js",
-      "types": "./dist/IncrementalMerkleTree.d.ts"
+      "require": "./dist/IncrementalMerkleTree.js"
     },
     "./MerkleMountainRange": {
+      "types": "./dist/MerkleMountainRange.d.ts",
       "import": "./dist/MerkleMountainRange.js",
-      "require": "./dist/MerkleMountainRange.js",
-      "types": "./dist/MerkleMountainRange.d.ts"
-    }
+      "require": "./dist/MerkleMountainRange.js"
+    },
+    "./MerkleSumTree": {
+      "types": "./dist/MerkleSumTree.d.ts",
+      "import": "./dist/MerkleSumTree.js",
+      "require": "./dist/MerkleSumTree.js"
+    },
+    "./merkletree.js": "./merkletree.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "merkletree.js"
+    "merkletree.js",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "test": "tape test/*.js",
     "clean": "rimraf dist",
     "dev": "tsc -w",
     "build": "npm run clean && tsc && npm run build:browser",
-    "build:browser": "browserify -t [ babelify --presets [ @babel/preset-env ] ] dist/index.js | uglifyjs > merkletree.js",
+    "build:browser": "esbuild dist/index.js --bundle --minify --platform=browser --target=es2015 --legal-comments=eof --outfile=merkletree.js",
     "lint": "standardx --fix src/*.ts test/*.js",
     "lint:example": "standardx --fix example/*.js",
-    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --hideSources --theme markdown --hideGenerator --excludeExternals --excludePrivate --out docs src/",
+    "docs": "rimraf docs/ && typedoc --plugin typedoc-plugin-markdown --hideGenerator --excludeExternals --excludePrivate --entryPointStrategy expand --out docs src",
     "prepare": "npm run lint && npm run build && npm run build:browser && npm run docs"
   },
   "repository": {
@@ -99,39 +107,29 @@
   },
   "homepage": "https://github.com/merkletreejs/merkletreejs",
   "devDependencies": {
-    "@babel/core": "^7.10.2",
-    "@babel/preset-env": "^7.10.2",
-    "@noble/hashes": "^1.7.1",
-    "@types/node": "^11.12.1",
-    "@typescript-eslint/eslint-plugin": "^3.0.2",
-    "@typescript-eslint/parser": "^3.0.2",
-    "babelify": "^10.0.0",
-    "bignumber.js": "^9.0.1",
-    "blake3": "^3.0.0",
-    "browserify": "^16.5.1",
-    "circomlibjs": "^0.1.7",
-    "crypto": "^1.0.1",
+    "@noble/hashes": "^1.8.0",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^4.33.0",
+    "@typescript-eslint/parser": "^4.33.0",
+    "buffer": "^6.0.3",
+    "circomlibjs": "^0.2.0",
+    "crypto-js": "^4.2.0",
+    "esbuild": "^0.28.2",
     "ethereum-cryptography": "^1.0.3",
-    "ethereumjs-util": "^7.1.5",
-    "hash-wasm": "^4.12.0",
+    "hash-wasm": "^4.13.0",
     "keccak256": "^1.0.6",
-    "rimraf": "^2.6.3",
+    "rimraf": "^6.1.6",
     "sha1": "^1.1.1",
-    "standard": "^14.3.4",
-    "standardx": "^5.0.0",
-    "tape": "^4.9.2",
-    "typedoc": "^0.17.7",
-    "typedoc-plugin-markdown": "^2.3.1",
-    "typescript": "^3.4.1",
+    "standard": "^16.0.4",
+    "standardx": "^7.0.0",
+    "tape": "^5.12.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.2",
+    "typescript": "~5.9.3",
     "web3-utils": "^4.3.3"
   },
   "engines": {
     "node": ">= 7.6.0"
-  },
-  "dependencies": {
-    "buffer-reverse": "^1.0.1",
-    "crypto-js": "^4.2.0",
-    "treeify": "^1.1.0"
   },
   "eslintConfig": {
     "rules": {
@@ -147,9 +145,5 @@
     "globals": [
       "BigInt"
     ]
-  },
-  "overrides": {
-    "blake3-wasm": "^3.0.0",
-    "@c4312/blake3-internal": "^3.0.0"
   }
 }

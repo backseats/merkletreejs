@@ -1,8 +1,6 @@
 import { Buffer } from 'buffer'
-import reverse from 'buffer-reverse'
-import SHA256 from 'crypto-js/sha256'
-import treeify from 'treeify'
-import Base from './Base'
+import Base, { defaultHashFn as SHA256 } from './Base'
+import asTree from './treeString'
 
 // TODO: Clean up and DRY up code
 // Disclaimer: The multiproof code is unaudited and may possibly contain serious issues. It's in a hacky state as is and needs to be rewritten.
@@ -43,6 +41,17 @@ export interface Options {
   complete?: boolean;
 
   concatenator?: (inputs: Buffer[]) => Buffer | Buffer[] | BigInt[]
+}
+
+// A new Buffer with the bytes of `src` in the opposite order.
+function reverse (src: any): Buffer {
+  const buffer = Buffer.alloc(src.length)
+  for (let i = 0, j = src.length - 1; i <= j; ++i, --j) {
+    buffer[i] = src[j]
+    buffer[j] = src[i]
+  }
+
+  return buffer
 }
 
 /**
@@ -95,7 +104,7 @@ export class MerkleTree extends Base {
    *const tree = new MerkleTree(leaves, sha256)
    *```
    */
-  constructor (leaves: any[], hashFn = SHA256, options: Options = {}) {
+  constructor (leaves: any[], hashFn: any = SHA256, options: Options = {}) {
     super()
 
     if (options.complete) {
@@ -1118,7 +1127,7 @@ export class MerkleTree extends Base {
     }, null, 2)
   }
 
-  static unmarshalTree (jsonStr: string | object, hashFn = SHA256, options: Options = {}):MerkleTree {
+  static unmarshalTree (jsonStr: string | object, hashFn: any = SHA256, options: Options = {}):MerkleTree {
     let parsed :any = null
     if (typeof jsonStr === 'string') {
       parsed = JSON.parse(jsonStr)
@@ -1805,7 +1814,7 @@ export class MerkleTree extends Base {
    *const verified = MerkleTree.verify(proof, leaf, root, sha256, options)
    *```
    */
-  static verify (proof: any[], targetNode: Buffer | string, root: Buffer | string, hashFn = SHA256, options: Options = {}):boolean {
+  static verify (proof: any[], targetNode: Buffer | string, root: Buffer | string, hashFn: any = SHA256, options: Options = {}):boolean {
     const tree = new MerkleTree([], hashFn, options)
     return tree.verify(proof, targetNode, root)
   }
@@ -1879,7 +1888,7 @@ export class MerkleTree extends Base {
    */
   protected toTreeString ():string {
     const obj = this.getLayersAsObject()
-    return treeify.asTree(obj, true)
+    return asTree(obj)
   }
 
   /**

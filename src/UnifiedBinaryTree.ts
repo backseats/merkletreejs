@@ -302,6 +302,8 @@ export function chunkifyCode (code: Buffer): Bytes32[] {
  * - StemNode: Leaf node containing up to 256 values
  * - InternalNode: Internal node with left and right children
  */
+// The two node classes and this type refer to each other.
+// eslint-disable-next-line no-use-before-define
 export type BinaryTreeNode = StemNode | InternalNode
 
 /**

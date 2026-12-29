@@ -1,5 +1,9 @@
+import { Buffer } from 'buffer'
 import Base from './Base'
-import treeify from 'treeify'
+import asTree from './treeString'
+
+// A leaf or a hash. The hash function decides which of these it uses.
+export type TNode = bigint | number | string | Buffer
 
 export interface Options {
   depth?: number
@@ -259,7 +263,7 @@ export class IncrementalMerkleTree extends Base {
       throw new Error('The leaf does not exist in this tree')
     }
 
-    const siblings: Node[][] = []
+    const siblings: TNode[][] = []
     const pathIndices: number[] = []
     const leafIndex = index
 
@@ -307,7 +311,7 @@ export class IncrementalMerkleTree extends Base {
 
   protected toTreeString ():string {
     const obj = this.getLayersAsObject()
-    return treeify.asTree(obj, true)
+    return asTree(obj)
   }
 }
 

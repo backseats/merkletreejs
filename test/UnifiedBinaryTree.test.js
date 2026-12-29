@@ -12,7 +12,6 @@ const {
   InternalNode
 } = require('../dist/UnifiedBinaryTree')
 
-const { hash: blake3, load: blake3Load } = require('blake3')
 const { blake3: blake3NobleImpl } = require('@noble/hashes/blake3')
 const { createBLAKE3: createBlake3HashWasm } = require('hash-wasm')
 
@@ -417,14 +416,10 @@ async function runTest (hashFn, libName) {
 async function main () {
   // Run tests with two different hash functions.
 
-  // Test 1: using the hash function from the 'blake3' package.
-  await blake3Load()
-  await runTest(blake3, 'blake3')
-
-  // Test 2: using the hash function from '@noble/hashes/blake3'.
+  // Test 1: using the hash function from '@noble/hashes/blake3'.
   await runTest(blake3NobleImpl, 'noble-blake3')
 
-  // Test 3: using the hash function from 'hash-wasm'.
+  // Test 2: using the hash function from 'hash-wasm'.
   await blake3LoadHashWasm()
   await runTest(blake3Wasm, 'hash-wasm-blake3')
 }

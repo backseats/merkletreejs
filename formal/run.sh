@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the TLA+ proofs with TLAPS and the queue model with TLC.
+# Checks the TLA+ proofs with TLAPS and the TLA+ models with TLC.
 # Needs Java 11 or newer, curl, and Linux on x86-64 for the TLAPS download.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -24,11 +24,15 @@ fi
 
 cd "$here"
 
-echo "TLAPS: MerkleProofSoundness.tla"
-"$tlapm" --cleanfp MerkleProofSoundness.tla 2>&1 | grep -E "obligations|error" | grep -v "Zenon error"
+for module in MerkleProofSoundness Sha256Length; do
+  echo "TLAPS: $module.tla"
+  "$tlapm" --cleanfp "$module.tla" 2>&1 | grep -E "obligations|error" | grep -v "Zenon error"
+done
 
-echo "TLC: MerkleQueues.tla"
 meta="$(mktemp -d)"
 trap 'rm -rf "$meta"' EXIT
-java -XX:+UseParallelGC -cp "$tlc_jar" tlc2.TLC -workers 1 -metadir "$meta" \
-  -config MerkleQueues.cfg MerkleQueues.tla 2>&1 | grep -E "Error|No error has been found"
+for module in MerkleQueues Sha256Padding; do
+  echo "TLC: $module.tla"
+  java -XX:+UseParallelGC -cp "$tlc_jar" tlc2.TLC -workers 1 -metadir "$meta/$module" \
+    -config "$module.cfg" "$module.tla" 2>&1 | grep -E "Error|No error has been found"
+done

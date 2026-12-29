@@ -1,6 +1,6 @@
-[merkletreejs](README.md) › [Globals](globals.md)
+**merkletreejs**
 
-# merkletreejs
+***
 
 <h3 align="center">
   <br />
@@ -69,11 +69,21 @@ Available on [jsDelivr](https://www.jsdelivr.com/) CDN:
 
 The exported classes will be available on `window` object, e.g. `window.MerkleTree`
 
+The file is ES2015 code, so it needs a browser from 2017 or later. `MerkleSumTree` and `IncrementalMerkleTree` also use `BigInt`.
+
 ## Example
 
 [https://lab.miguelmota.com/merkletreejs](https://lab.miguelmota.com/merkletreejs)
 
 ## Getting started
+
+The default hash function is SHA-256, and `merkletreejs` has no dependencies. The examples here pass a hash function from [crypto-js](https://github.com/brix/crypto-js), which is a separate package:
+
+```bash
+npm install crypto-js
+```
+
+Any function that takes a `Buffer` and returns a `Buffer`, a `Uint8Array` or a hex string also works, for example `sha256` from [@noble/hashes](https://github.com/paulmillr/noble-hashes).
 
 Construct tree, generate proof, and verify proof:
 
@@ -132,7 +142,7 @@ Output:
 
 ## Documentation
 
-See [documentation](docs/classes/_src_merkletree_.merkletree.md) (under [docs/](docs/))
+See [documentation](docs/MerkleTree/classes/MerkleTree.md) (under [docs/](docs/))
 
 ## Test
 
@@ -153,12 +163,12 @@ npm test
 
 - Q: What other types of merkle trees are supported?
 
-  - Besides standard `MerkleTree`, there's these implementation classes available:
-    - `MerkleMountainRange`
-    - `MerkleSumTree`
-    - `IncrementalMerkleTree`
-    - `MerkleRadixTree`
-    - `UnifiedBinaryTree` (EIP-7864)
+  - Besides standard [`MerkleTree`](_media/README-MerkleTree.md), there's these implementation classes available:
+    - [`MerkleMountainRange`](_media/README-MerkleMountainRange.md)
+    - [`MerkleSumTree`](_media/README-MerkleSumTree.md)
+    - [`IncrementalMerkleTree`](_media/README-IncrementalMerkleTree.md)
+    - [`MerkleRadixTree`](_media/README-MerkleRadixTree.md)
+    - [`UnifiedBinaryTree`](_media/README-UnifiedBinaryTree.md) (EIP-7864)
 
     Example import of other classes:
 
@@ -230,6 +240,6 @@ _Many thanks to all the [contributors](https://github.com/miguelmota/merkletreej
 
 ## License
 
-Released under the [MIT](./LICENSE) license.
+Released under the [MIT](_media/LICENSE) license.
 
 © [Miguel Mota](https://github.com/miguelmota)

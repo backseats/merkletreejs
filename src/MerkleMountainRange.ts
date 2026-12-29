@@ -16,7 +16,7 @@ export class MerkleMountainRange extends Base {
   hashBranchFn: any
   private hashFn: any
 
-  constructor (hashFn = SHA256, leaves: any[] = [], hashLeafFn?: any, peakBaggingFn?: any, hashBranchFn?: any) {
+  constructor (hashFn: any = SHA256, leaves: any[] = [], hashLeafFn?: any, peakBaggingFn?: any, hashBranchFn?: any) {
     super()
     leaves = leaves.map(this.bufferify)
     this.hashFn = this.bufferifyFn(hashFn)
@@ -235,7 +235,7 @@ export class MerkleMountainRange extends Base {
   /**
    * @desc It returns a merkle proof for a leaf. Note that the index starts from 1.
    */
-  getMerkleProof (index: number) {
+  getMerkleProof (index: number): { root: Buffer, width: number, peakBagging: any[], siblings: any[] } {
     if (index > this.size) {
       throw new Error('out of range')
     }

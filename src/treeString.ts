@@ -1,7 +1,10 @@
+/*!
+ * asTree from treeify 1.1.0 (https://github.com/notatestuser/treeify).
+ * MIT License. Copyright (c) 2012-2018 Luke Plaster.
+ */
+
 // Draws a nested object as a tree of lines, for toString().
-//
-// Ported from treeify 1.1.0 (asTree with values shown), MIT License,
-// Copyright (c) 2012-2018 Luke Plaster.
+// Ported from treeify.js (asTree with values shown). See THIRD_PARTY_NOTICES.md.
 
 function makePrefix (key: string, last: boolean): string {
   let str = last ? '└' : '├'

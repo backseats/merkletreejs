@@ -1,18 +1,25 @@
 import { Buffer } from 'buffer'
 
+/*!
+ * SHA-256 from @noble/hashes 2.5.1 (https://github.com/paulmillr/noble-hashes).
+ * MIT License. Copyright (c) 2022 Paul Miller (https://paulmillr.com).
+ * Padding of sha256OfWords from crypto-js 4.2.0 (https://github.com/brix/crypto-js).
+ * MIT License. Copyright (c) 2009-2013 Jeff Mott, Copyright (c) 2013-2016 Evan Vosberg.
+ */
+
 // SHA-256, the default hash function of the trees. It needs no dependency, in
-// Node.js or in a browser.
+// Node.js or in a browser. See THIRD_PARTY_NOTICES.md.
 //
-// The code is taken from @noble/hashes 2.5.1 (src/sha2.ts and src/_md.ts),
-// MIT License, Copyright (c) 2022 Paul Miller (https://paulmillr.com). See
-// THIRD_PARTY_NOTICES.md.
-//
-// What is the same as @noble/hashes: primeRoots, the two constant tables and
-// sha256Compress, which is the generated round function, copied as it is.
+// What is the same as @noble/hashes (src/sha2.ts and src/_md.ts): primeRoots,
+// the two constant tables and sha256Compress, which is the generated round
+// function, copied as it is.
 // What is changed: the type annotations, for the TypeScript version of this
-// package, and sha256 below. It is the one-shot path of @noble/hashes, which
-// there takes messages of up to 119 bytes. Here it takes a message of any
-// length, so it also writes the high word of the bit length.
+// package, and sha256Core below. It is the one-shot path of @noble/hashes,
+// which there takes messages of up to 119 bytes. Here it takes a message of
+// any length, so it also writes the high word of the bit length.
+//
+// sha256OfWords is not from @noble/hashes. It pads a message as crypto-js
+// does (sha256.js and core.js), and uses sha256Compress.
 
 // The first 32 fractional bits of `fn(p)` for the first `out.length` primes,
 // checked against a 32-bit checksum so that a wrong root function fails fast.
@@ -37,10 +44,12 @@ const SHA256_IV = primeRoots(new Uint32Array(8), Math.sqrt, -1516613119)
 // Round constants: the cube roots of the first 64 primes.
 const SHA256_K = primeRoots(new Int32Array(64), Math.cbrt, -366505483)
 
-// The 16-word message schedule and the state. sha256 does not call itself, so
-// one of each is enough.
+// The 16-word message schedule and the state, used again by each call. A
+// call that starts while another is running gets its own. Both are set to
+// zero after every call, so no message or hash stays in them.
 const SHA256_W = new Int32Array(16)
 const SHA256_S = new Int32Array(8)
+let scratchBusy = false
 
 // S is the state, updated in place. W is the loaded block, and is overwritten.
 // BEGIN generated SHA-256 compression
@@ -79,16 +88,7 @@ function sha256Compress(S: Int32Array, W: Int32Array): void {
 /* eslint-enable */
 // END generated SHA-256 compression
 
-/**
- * sha256
- * @desc Returns the SHA-256 hash of the given bytes.
- * @param {Buffer|Uint8Array} input
- * @return {Buffer}
- */
-export function sha256 (input: Uint8Array): Buffer {
-  const len = input.length
-  const W = SHA256_W
-  const S = SHA256_S
+function sha256Core (input: Uint8Array, len: number, W: Int32Array, S: Int32Array): Buffer {
   S.set(SHA256_IV)
   for (let start = 0; ; start += 64) {
     // Message bytes inside this block: 0 when the block holds only padding.
@@ -124,6 +124,74 @@ export function sha256 (input: Uint8Array): Buffer {
   const out = Buffer.alloc(32)
   for (let i = 0; i < 8; i++) out.writeInt32BE(S[i], i * 4)
   return out
+}
+
+// Runs `fn` with the scratch arrays and sets them to zero after it.
+function withScratch (fn: (W: Int32Array, S: Int32Array) => Buffer): Buffer {
+  const shared = !scratchBusy
+  const W = shared ? SHA256_W : new Int32Array(16)
+  const S = shared ? SHA256_S : new Int32Array(8)
+  if (shared) scratchBusy = true
+  try {
+    return fn(W, S)
+  } finally {
+    for (let i = 0; i < 16; i++) W[i] = 0
+    for (let i = 0; i < 8; i++) S[i] = 0
+    if (shared) scratchBusy = false
+  }
+}
+
+/**
+ * sha256
+ * @desc Returns the SHA-256 hash of the given bytes.
+ * @param {Buffer|Uint8Array} input
+ * @return {Buffer}
+ */
+export function sha256 (input: Uint8Array): Buffer {
+  // Any other value has no byte length, and the block loop would not end.
+  if (!(input instanceof Uint8Array)) {
+    throw new TypeError('sha256 expects a Buffer or Uint8Array')
+  }
+
+  const len = input.length
+  return withScratch((W, S) => sha256Core(input, len, W, S))
+}
+
+/**
+ * sha256OfWords
+ * @desc Returns the hash that crypto-js SHA256 gives for a WordArray with
+ * these words and this number of bytes. For a whole number of bytes it is the
+ * SHA-256 of the bytes. crypto-js also takes a number of bytes that is not
+ * whole, or not a number, and this function gives the same hash for those.
+ * @param {Number[]} words
+ * @param {Number} sigBytes
+ * @return {Buffer}
+ */
+export function sha256OfWords (words: number[], sigBytes: number): Buffer {
+  // As WordArray.concat in crypto-js copies the message into empty data.
+  const dataWords: number[] = []
+  for (let j = 0; j < sigBytes; j += 4) {
+    dataWords[j >>> 2] = words[j >>> 2]
+  }
+
+  // As SHA256._doFinalize in crypto-js adds the padding.
+  const nBits = sigBytes * 8
+  dataWords[nBits >>> 5] |= 0x80 << (24 - nBits % 32)
+  const lengthIndex = (((nBits + 64) >>> 9) << 4) + 14
+  dataWords[lengthIndex] = Math.floor(nBits / 0x100000000)
+  dataWords[lengthIndex + 1] = nBits
+
+  return withScratch((W, S) => {
+    S.set(SHA256_IV)
+    for (let offset = 0; offset < dataWords.length; offset += 16) {
+      for (let i = 0; i < 16; i++) W[i] = dataWords[offset + i] | 0
+      sha256Compress(S, W)
+    }
+
+    const out = Buffer.alloc(32)
+    for (let i = 0; i < 8; i++) out.writeInt32BE(S[i], i * 4)
+    return out
+  })
 }
 
 export default sha256

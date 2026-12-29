@@ -1,6 +1,6 @@
 # Formal verification
 
-This folder holds TLA+ proofs and a TLA+ model for the proof verifiers in `src/MerkleTree.ts`.
+This folder holds TLA+ proofs and TLA+ models for the proof verifiers in `src/MerkleTree.ts` and for the block loop of `src/sha256.ts`.
 
 Run both checks with `./run.sh`. It downloads TLC and TLAPS into `.cache/` on the first run. It needs Java 11 or newer, and Linux on x86-64 for the TLAPS download.
 
@@ -15,6 +15,17 @@ Run both checks with `./run.sh`. It downloads TLC and TLAPS into `.cache/` on th
 | `FlagsVerifySound` | `verifyMultiProofWithFlags` | If the verifier accepts, every leaf it was given is a node of the tree. |
 
 `MerkleQueues.tla` follows the queue code of `verifyMultiProofWithFlags`. `FlagsVerifySound` assumes that an accepted run uses every leaf, and uses every hash but the last in a later hash. TLC checks that the queue code gives both, for every input of up to 6 leaves and 6 proof items. This part is a bounded check, not a proof.
+
+## SHA-256
+
+The default hash function is the SHA-256 of `@noble/hashes`. Its round function is copied as it is. The loop around it, `sha256Core` in `src/sha256.ts`, is changed to take a message of any length, so that loop is checked here.
+
+| File | Tool | Statement |
+| --- | --- | --- |
+| `Sha256Padding.tla` | TLC | For every message length from 0 to 400 bytes, the blocks the loop builds are the padded message of FIPS 180-4, the loop ends after the right number of blocks, and the length bytes overwrite nothing. This is a bounded check. |
+| `Sha256Length.tla` | TLAPS | For a message of any length, the loop ends, and the two length words together are the 64-bit bit length. |
+
+The round function itself is not modeled. The tests check the whole function against Node.js and against `@noble/hashes`.
 
 ## What the theorems assume
 

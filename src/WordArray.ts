@@ -1,12 +1,15 @@
 import { Buffer } from 'buffer'
 
+/*!
+ * WordArray and Hex encoder from crypto-js 4.2.0 (https://github.com/brix/crypto-js).
+ * MIT License. Copyright (c) 2009-2013 Jeff Mott, Copyright (c) 2013-2016 Evan Vosberg.
+ */
+
 // The WordArray type of crypto-js, with the parts that hash functions use.
 // A crypto-js hash function takes its input as an object with `words` and
 // `sigBytes`, and returns one. This file lets the trees call such a function
 // without a dependency on crypto-js, which is no longer maintained.
-//
-// Ported from crypto-js 4.2.0 (core.js), MIT License,
-// Copyright (c) 2009-2013 Jeff Mott, Copyright (c) 2013-2016 Evan Vosberg.
+// Ported from core.js. See THIRD_PARTY_NOTICES.md.
 
 export class WordArray {
   words: number[]
@@ -101,16 +104,6 @@ export const Hex: Encoder = {
 
     return new WordArray(words, hexStrLength / 2)
   }
-}
-
-// True for the result of a crypto-js hash function, from any copy of crypto-js.
-export function isWordArrayLike (value: unknown): value is WordArray {
-  if (typeof value !== 'object' || value === null) {
-    return false
-  }
-
-  const candidate = value as Partial<WordArray>
-  return Array.isArray(candidate.words) && typeof candidate.sigBytes === 'number'
 }
 
 // The bytes that `Buffer.from(value.toString(Hex), 'hex')` gives. `value` is a

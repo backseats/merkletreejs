@@ -104,7 +104,7 @@ export class MerkleTree extends Base {
    *const tree = new MerkleTree(leaves, sha256)
    *```
    */
-  constructor (leaves: any[], hashFn = SHA256, options: Options = {}) {
+  constructor (leaves: any[], hashFn: any = SHA256, options: Options = {}) {
     super()
 
     if (options.complete) {
@@ -1127,7 +1127,7 @@ export class MerkleTree extends Base {
     }, null, 2)
   }
 
-  static unmarshalTree (jsonStr: string | object, hashFn = SHA256, options: Options = {}):MerkleTree {
+  static unmarshalTree (jsonStr: string | object, hashFn: any = SHA256, options: Options = {}):MerkleTree {
     let parsed :any = null
     if (typeof jsonStr === 'string') {
       parsed = JSON.parse(jsonStr)
@@ -1814,7 +1814,7 @@ export class MerkleTree extends Base {
    *const verified = MerkleTree.verify(proof, leaf, root, sha256, options)
    *```
    */
-  static verify (proof: any[], targetNode: Buffer | string, root: Buffer | string, hashFn = SHA256, options: Options = {}):boolean {
+  static verify (proof: any[], targetNode: Buffer | string, root: Buffer | string, hashFn: any = SHA256, options: Options = {}):boolean {
     const tree = new MerkleTree([], hashFn, options)
     return tree.verify(proof, targetNode, root)
   }

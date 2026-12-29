@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer'
 // eslint-disable-next-line no-unused-vars
 import { MerkleTree, Options } from './MerkleTree'
 import { defaultHashFn as SHA256 } from './Base'

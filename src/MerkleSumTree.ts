@@ -1,19 +1,24 @@
+import { Buffer } from 'buffer'
 import { Base } from './Base'
+
+// TypeScript 5 does not take a value of the BigInt type as the argument of
+// BigInt(), so the conversions go through this function.
+const toBigInt = (value: BigInt | number): bigint => BigInt(value as bigint | number)
 
 // @credit: https://github.com/finalitylabs/pymst
 
-type TValue = Buffer | bigint | string | number | null | undefined
+type TValue = Buffer | BigInt | string | number | null | undefined
 type THashFn = (value: TValue) => Buffer
 
 export class Bucket {
-  size: bigint
+  size: BigInt
   hashed: Buffer
   parent: Bucket | null
   left: Bucket | null
   right: Bucket | null
 
-  constructor (size: bigint | number, hashed: Buffer) {
-    this.size = BigInt(size)
+  constructor (size: BigInt | number, hashed: Buffer) {
+    this.size = toBigInt(size)
     this.hashed = hashed
 
     // each node in the tree can have a parent, and a left or right sibling
@@ -25,12 +30,12 @@ export class Bucket {
 
 export class Leaf {
   hashFn: THashFn
-  rng: bigint[]
+  rng: BigInt[]
   data: Buffer | null
 
-  constructor (hashFn: THashFn, rng: (number | bigint)[], data: Buffer | null) {
+  constructor (hashFn: THashFn, rng: (number | BigInt)[], data: Buffer | null) {
     this.hashFn = hashFn
-    this.rng = rng.map(x => BigInt(x))
+    this.rng = rng.map(x => toBigInt(x))
     this.data = data
   }
 
@@ -41,7 +46,7 @@ export class Leaf {
     } else {
       hashed = Buffer.alloc(32)
     }
-    return new Bucket(BigInt(this.rng[1]) - BigInt(this.rng[0]), hashed)
+    return new Bucket(toBigInt(this.rng[1]) - toBigInt(this.rng[0]), hashed)
   }
 }
 
@@ -105,25 +110,25 @@ export class MerkleSumTree extends Base {
     this.root = buckets[0]
   }
 
-  sizeToBuffer (size: bigint) {
+  sizeToBuffer (size: BigInt): Buffer {
     const buf = Buffer.alloc(8)
     const view = new DataView(buf.buffer)
-    view.setBigInt64(0, BigInt(size), false) // true when little endian
+    view.setBigInt64(0, toBigInt(size), false) // true when little endian
     return buf
   }
 
   static checkConsecutive (leaves: Leaf[]) {
-    let curr = BigInt(0)
+    let curr = toBigInt(0)
     for (const leaf of leaves) {
       if (leaf.rng[0] !== curr) {
         throw new Error('leaf ranges are invalid')
       }
-      curr = BigInt(leaf.rng[1])
+      curr = toBigInt(leaf.rng[1])
     }
   }
 
   // gets inclusion/exclusion proof of a bucket in the specified index
-  getProof (index: number | bigint) {
+  getProof (index: number | BigInt) {
     let curr = this.buckets[Number(index)]
     const proof = []
     while (curr && curr.parent) {
@@ -135,17 +140,17 @@ export class MerkleSumTree extends Base {
     return proof
   }
 
-  sum (arr: bigint[]) {
-    let total = BigInt(0)
+  sum (arr: BigInt[]) {
+    let total = toBigInt(0)
     for (const value of arr) {
-      total += BigInt(value)
+      total += toBigInt(value)
     }
     return total
   }
 
   // validates the suppplied proof for a specified leaf according to the root bucket
   verifyProof (root: Bucket, leaf: Leaf, proof: ProofStep[]) {
-    const rng = [this.sum(proof.filter(x => !x.right).map(x => x.bucket.size)), BigInt(root.size) - this.sum(proof.filter(x => x.right).map(x => x.bucket.size))]
+    const rng = [this.sum(proof.filter(x => !x.right).map(x => x.bucket.size)), toBigInt(root.size) - this.sum(proof.filter(x => x.right).map(x => x.bucket.size))]
     if (!(rng[0] === leaf.rng[0] && rng[1] === leaf.rng[1])) {
       // supplied steps are not routing to the range specified
       return false
@@ -158,7 +163,7 @@ export class MerkleSumTree extends Base {
       } else {
         hashed = this.hashFn(Buffer.concat([this.sizeToBuffer(step.bucket.size), this.bufferify(step.bucket.hashed), this.sizeToBuffer(curr.size), this.bufferify(curr.hashed)]))
       }
-      curr = new Bucket(BigInt(curr.size) + BigInt(step.bucket.size), hashed)
+      curr = new Bucket(toBigInt(curr.size) + toBigInt(step.bucket.size), hashed)
     }
     return curr.size === root.size && curr.hashed.toString('hex') === root.hashed.toString('hex')
   }

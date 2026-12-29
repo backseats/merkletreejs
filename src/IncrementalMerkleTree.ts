@@ -1,5 +1,5 @@
 import Base from './Base'
-import treeify from 'treeify'
+import asTree from './treeString'
 
 export interface Options {
   depth?: number
@@ -307,7 +307,7 @@ export class IncrementalMerkleTree extends Base {
 
   protected toTreeString ():string {
     const obj = this.getLayersAsObject()
-    return treeify.asTree(obj, true)
+    return asTree(obj)
   }
 }
 

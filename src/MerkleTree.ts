@@ -1,8 +1,6 @@
 import { Buffer } from 'buffer'
-import reverse from 'buffer-reverse'
-import SHA256 from 'crypto-js/sha256'
-import treeify from 'treeify'
-import Base from './Base'
+import Base, { defaultHashFn as SHA256 } from './Base'
+import asTree from './treeString'
 
 // TODO: Clean up and DRY up code
 // Disclaimer: The multiproof code is unaudited and may possibly contain serious issues. It's in a hacky state as is and needs to be rewritten.
@@ -43,6 +41,17 @@ export interface Options {
   complete?: boolean;
 
   concatenator?: (inputs: Buffer[]) => Buffer | Buffer[] | BigInt[]
+}
+
+// A new Buffer with the bytes of `src` in the opposite order.
+function reverse (src: any): Buffer {
+  const buffer = Buffer.alloc(src.length)
+  for (let i = 0, j = src.length - 1; i <= j; ++i, --j) {
+    buffer[i] = src[j]
+    buffer[j] = src[i]
+  }
+
+  return buffer
 }
 
 /**
@@ -1879,7 +1888,7 @@ export class MerkleTree extends Base {
    */
   protected toTreeString ():string {
     const obj = this.getLayersAsObject()
-    return treeify.asTree(obj, true)
+    return asTree(obj)
   }
 
   /**

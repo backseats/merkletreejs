@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 import { MerkleTree, Options } from './MerkleTree'
-import SHA256 from 'crypto-js/sha256'
+import { defaultHashFn as SHA256 } from './Base'
 
 // Types for the viem-like interface
 export type Leaf = Buffer | string | number | BigInt

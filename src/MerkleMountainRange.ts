@@ -1,6 +1,5 @@
 import { Buffer } from 'buffer'
-import SHA256 from 'crypto-js/sha256'
-import Base from './Base'
+import Base, { defaultHashFn as SHA256 } from './Base'
 
 // @credit: https://github.com/wanseob/solidity-mmr
 /**

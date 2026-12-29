@@ -1,6 +1,9 @@
 import Base from './Base'
 import asTree from './treeString'
 
+// A leaf or a hash. The hash function decides which of these it uses.
+export type TNode = bigint | number | string | Buffer
+
 export interface Options {
   depth?: number
   // how many inputs per node
@@ -259,7 +262,7 @@ export class IncrementalMerkleTree extends Base {
       throw new Error('The leaf does not exist in this tree')
     }
 
-    const siblings: any[][] = []
+    const siblings: TNode[][] = []
     const pathIndices: number[] = []
     const leafIndex = index
 

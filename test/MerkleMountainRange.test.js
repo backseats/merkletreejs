@@ -1,7 +1,7 @@
 /* eslint camelcase: 0 */
 
 const test = require('tape')
-const { keccak256 } = require('ethereumjs-util')
+const keccak256 = require('keccak256')
 const { MerkleMountainRange } = require('../')
 const { soliditySha3 } = require('web3-utils')
 

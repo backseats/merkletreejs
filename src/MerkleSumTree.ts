@@ -2,17 +2,17 @@ import { Base } from './Base'
 
 // @credit: https://github.com/finalitylabs/pymst
 
-type TValue = Buffer | BigInt | string | number | null | undefined
+type TValue = Buffer | bigint | string | number | null | undefined
 type THashFn = (value: TValue) => Buffer
 
 export class Bucket {
-  size: BigInt
+  size: bigint
   hashed: Buffer
   parent: Bucket | null
   left: Bucket | null
   right: Bucket | null
 
-  constructor (size: BigInt | number, hashed: Buffer) {
+  constructor (size: bigint | number, hashed: Buffer) {
     this.size = BigInt(size)
     this.hashed = hashed
 
@@ -25,10 +25,10 @@ export class Bucket {
 
 export class Leaf {
   hashFn: THashFn
-  rng: BigInt[]
+  rng: bigint[]
   data: Buffer | null
 
-  constructor (hashFn: THashFn, rng: (number | BigInt)[], data: Buffer | null) {
+  constructor (hashFn: THashFn, rng: (number | bigint)[], data: Buffer | null) {
     this.hashFn = hashFn
     this.rng = rng.map(x => BigInt(x))
     this.data = data
@@ -105,7 +105,7 @@ export class MerkleSumTree extends Base {
     this.root = buckets[0]
   }
 
-  sizeToBuffer (size: BigInt) {
+  sizeToBuffer (size: bigint) {
     const buf = Buffer.alloc(8)
     const view = new DataView(buf.buffer)
     view.setBigInt64(0, BigInt(size), false) // true when little endian
@@ -123,7 +123,7 @@ export class MerkleSumTree extends Base {
   }
 
   // gets inclusion/exclusion proof of a bucket in the specified index
-  getProof (index: number | BigInt) {
+  getProof (index: number | bigint) {
     let curr = this.buckets[Number(index)]
     const proof = []
     while (curr && curr.parent) {
@@ -135,7 +135,7 @@ export class MerkleSumTree extends Base {
     return proof
   }
 
-  sum (arr: BigInt[]) {
+  sum (arr: bigint[]) {
     let total = BigInt(0)
     for (const value of arr) {
       total += BigInt(value)

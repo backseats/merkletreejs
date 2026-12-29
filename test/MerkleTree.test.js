@@ -2,13 +2,13 @@
 
 const test = require('tape')
 const keccak256 = require('keccak256')
-const { keccak256: ethjskeccak256 } = require('ethereumjs-util')
 const crypto = require('crypto')
 const CryptoJS = require('crypto-js')
 const SHA256 = require('crypto-js/sha256')
 const SHA3 = require('crypto-js/sha3')
 const sha1 = require('sha1')
 const { keccak256: ethCryptoKeccak256 } = require('ethereum-cryptography/keccak')
+const ethjskeccak256 = data => Buffer.from(ethCryptoKeccak256(data))
 const { buildPoseidon } = require('circomlibjs')
 
 const { MerkleTree } = require('../')
@@ -1347,7 +1347,7 @@ test('complete option with incompatible options', t => {
 })
 
 test('empty hash', t => {
-  t.test(1)
+  t.plan(1)
   t.equal(sha256('').toString('hex'), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
 })
 
@@ -1385,7 +1385,7 @@ test.skip('1M leaves keccak256', t => {
 test('poseidon hash', async t => {
   t.plan(4)
 
-  const poseidon = await buildPoseidon()
+  const poseidon = await buildPoseidon('bn128')
   const poseidonHash = (inputs) => {
     const hash = poseidon(inputs.map(MerkleTree.bigNumberify))
     const bn = MerkleTree.bigNumberify(poseidon.F.toString(hash))

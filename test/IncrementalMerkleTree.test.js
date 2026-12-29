@@ -5,7 +5,7 @@ const { buildPoseidon } = require('circomlibjs')
 test('poseidon - 2 depth 2 arity', async t => {
   t.plan(18)
 
-  const _poseidon = await buildPoseidon()
+  const _poseidon = await buildPoseidon('bn128')
   const poseidon = (inputs) => {
     const hash = _poseidon(inputs.map(IncrementalMerkleTree.bigNumberify))
     const bn = IncrementalMerkleTree.bigNumberify(_poseidon.F.toString(hash))
@@ -139,7 +139,7 @@ test('poseidon - 2 depth 2 arity', async t => {
 test('poseidon - 2 depth 3 arity', async t => {
   t.plan(3)
 
-  const _poseidon = await buildPoseidon()
+  const _poseidon = await buildPoseidon('bn128')
   const poseidon = (inputs) => {
     const hash = _poseidon(inputs.map(IncrementalMerkleTree.bigNumberify))
     const bn = IncrementalMerkleTree.bigNumberify(_poseidon.F.toString(hash))
@@ -167,7 +167,7 @@ test('poseidon - 2 depth 3 arity', async t => {
 test('poseidon - proof', async t => {
   t.plan(4)
 
-  const _poseidon = await buildPoseidon()
+  const _poseidon = await buildPoseidon('bn128')
   const poseidon = (inputs) => {
     const hash = _poseidon(inputs.map(IncrementalMerkleTree.bigNumberify))
     const bn = IncrementalMerkleTree.bigNumberify(_poseidon.F.toString(hash))

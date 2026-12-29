@@ -10,7 +10,7 @@ import { Buffer } from 'buffer'
 
 export interface Encoder {
   stringify (wordArray: any): string
-  parse (text: string): WordArray
+  parse (text: string): any
 }
 
 // The bytes of an object with `words` and `sigBytes`, in the order that the

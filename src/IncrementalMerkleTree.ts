@@ -259,7 +259,7 @@ export class IncrementalMerkleTree extends Base {
       throw new Error('The leaf does not exist in this tree')
     }
 
-    const siblings: Node[][] = []
+    const siblings: any[][] = []
     const pathIndices: number[] = []
     const leafIndex = index
 

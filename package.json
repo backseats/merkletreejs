@@ -38,7 +38,8 @@
   },
   "files": [
     "dist",
-    "merkletree.js"
+    "merkletree.js",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "test": "tape test/*.js",

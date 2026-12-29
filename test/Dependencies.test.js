@@ -6,6 +6,7 @@ const CryptoJS = require('crypto-js')
 const { MerkleTree, MerkleMountainRange } = require('../dist/index')
 const { sha256 } = require('../dist/sha256')
 const { WordArray, Hex, wordArrayToBuffer } = require('../dist/WordArray')
+const { sha256: nobleSha256 } = require('@noble/hashes/sha256')
 
 const nodeSha256 = data => crypto.createHash('sha256').update(data).digest()
 
@@ -35,9 +36,9 @@ test('sha256 gives the same hash as Node.js', t => {
   let same = true
   for (let length = 0; length <= 260; length++) {
     const data = crypto.randomBytes(length)
-    same = same && sha256(data).equals(nodeSha256(data))
+    same = same && sha256(data).equals(nodeSha256(data)) && sha256(data).equals(Buffer.from(nobleSha256(data)))
   }
-  t.ok(same, 'every length from 0 to 260 bytes')
+  t.ok(same, 'every length from 0 to 260 bytes, also against @noble/hashes')
 
   const large = crypto.randomBytes(1000003)
   t.ok(sha256(large).equals(nodeSha256(large)), 'a message of 1,000,003 bytes')

@@ -8,52 +8,7 @@ import { Buffer } from 'buffer'
 // Ported from crypto-js 4.2.0 (core.js), MIT License,
 // Copyright (c) 2009-2013 Jeff Mott, Copyright (c) 2013-2016 Evan Vosberg.
 
-// What a hash function reads from its input and gives as its result.
-export interface WordArrayLike {
-  words: number[]
-  sigBytes: number
-}
-
-export interface Encoder {
-  stringify (wordArray: WordArrayLike): string
-  parse (text: string): WordArrayLike
-}
-
-// A value that writes itself as text with an encoder, as a WordArray does.
-export interface Encodable {
-  toString (encoder?: Encoder): string
-}
-
-// The bytes of an object with `words` and `sigBytes`, in the order that the
-// Hex encoder of crypto-js writes them.
-export function wordArrayBytes (wordArray: WordArrayLike): Buffer {
-  const words = wordArray.words
-  const sigBytes = wordArray.sigBytes
-  const bytes: number[] = []
-  for (let i = 0; i < sigBytes; i++) {
-    bytes.push((words[i >>> 2] >>> (24 - (i % 4) * 8)) & 0xff)
-  }
-
-  return Buffer.from(bytes)
-}
-
-export const Hex: Encoder = {
-  stringify (wordArray: WordArrayLike): string {
-    return wordArrayBytes(wordArray).toString('hex')
-  },
-
-  parse (hexStr: string): WordArray {
-    const hexStrLength = hexStr.length
-    const words: number[] = []
-    for (let i = 0; i < hexStrLength; i += 2) {
-      words[i >>> 3] |= parseInt(hexStr.substr(i, 2), 16) << (24 - (i % 8) * 4)
-    }
-
-    return new WordArray(words, hexStrLength / 2)
-  }
-}
-
-export class WordArray implements WordArrayLike, Encodable {
+export class WordArray {
   words: number[]
   sigBytes: number
 
@@ -82,11 +37,11 @@ export class WordArray implements WordArrayLike, Encodable {
     return new WordArray(words, length)
   }
 
-  toString (encoder?: Encoder): string {
+  toString (encoder?: { stringify (wordArray: WordArray): string }): string {
     return (encoder || Hex).stringify(this)
   }
 
-  concat (wordArray: WordArrayLike): WordArray {
+  concat (wordArray: WordArray): WordArray {
     const thisWords = this.words
     const thatWords = wordArray.words
     const thisSigBytes = this.sigBytes
@@ -114,24 +69,58 @@ export class WordArray implements WordArrayLike, Encodable {
   }
 }
 
+export interface Encoder {
+  stringify (wordArray: WordArray): string
+  parse (text: string): WordArray
+}
+
+// The bytes of an object with `words` and `sigBytes`, in the order that the
+// Hex encoder of crypto-js writes them.
+export function wordArrayBytes (wordArray: WordArray): Buffer {
+  const words = wordArray.words
+  const sigBytes = wordArray.sigBytes
+  const bytes: number[] = []
+  for (let i = 0; i < sigBytes; i++) {
+    bytes.push((words[i >>> 2] >>> (24 - (i % 4) * 8)) & 0xff)
+  }
+
+  return Buffer.from(bytes)
+}
+
+export const Hex: Encoder = {
+  stringify (wordArray: WordArray): string {
+    return wordArrayBytes(wordArray).toString('hex')
+  },
+
+  parse (hexStr: string): WordArray {
+    const hexStrLength = hexStr.length
+    const words: number[] = []
+    for (let i = 0; i < hexStrLength; i += 2) {
+      words[i >>> 3] |= parseInt(hexStr.substr(i, 2), 16) << (24 - (i % 8) * 4)
+    }
+
+    return new WordArray(words, hexStrLength / 2)
+  }
+}
+
 // True for the result of a crypto-js hash function, from any copy of crypto-js.
-export function isWordArrayLike (value: unknown): value is WordArrayLike {
+export function isWordArrayLike (value: unknown): value is WordArray {
   if (typeof value !== 'object' || value === null) {
     return false
   }
 
-  const candidate = value as Partial<WordArrayLike>
+  const candidate = value as Partial<WordArray>
   return Array.isArray(candidate.words) && typeof candidate.sigBytes === 'number'
 }
 
 // The bytes that `Buffer.from(value.toString(Hex), 'hex')` gives. `value` is a
 // WordArray, or an object with its own toString. A WordArray gives its bytes
 // to the encoder, so they are taken there, without the text in between.
-export function wordArrayToBuffer (value: Encodable): Buffer {
+export function wordArrayToBuffer (value: WordArray): Buffer {
   let bytes: Buffer | null = null
   let hex: string | null = null
   const encoder: Encoder = {
-    stringify (wordArray: WordArrayLike): string {
+    stringify (wordArray: WordArray): string {
       bytes = wordArrayBytes(wordArray)
       hex = bytes.toString('hex')
       return hex

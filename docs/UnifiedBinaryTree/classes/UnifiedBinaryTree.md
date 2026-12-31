@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / UnifiedBinaryTree
+[@chonksxyz/merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / UnifiedBinaryTree
 
 # Class: UnifiedBinaryTree
 

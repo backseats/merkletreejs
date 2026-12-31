@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [IncrementalMerkleTree](../README.md) / Options
+[@chonksxyz/merkletreejs](../../modules.md) / [IncrementalMerkleTree](../README.md) / Options
 
 # Interface: Options
 

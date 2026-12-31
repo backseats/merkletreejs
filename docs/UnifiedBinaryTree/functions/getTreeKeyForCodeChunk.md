@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / getTreeKeyForCodeChunk
+[@chonksxyz/merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / getTreeKeyForCodeChunk
 
 # Function: getTreeKeyForCodeChunk()
 

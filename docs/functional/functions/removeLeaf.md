@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [functional](../README.md) / removeLeaf
+[@chonksxyz/merkletreejs](../../modules.md) / [functional](../README.md) / removeLeaf
 
 # Function: removeLeaf()
 

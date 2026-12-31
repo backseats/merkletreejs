@@ -16,7 +16,7 @@ A specialized Merkle tree implementation designed for append-only data structure
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
 
 The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
@@ -24,7 +24,7 @@ The examples below pass a hash function from [crypto-js](https://github.com/brix
 ## Quick Start
 
 ```typescript
-import { MerkleMountainRange } from 'merkletreejs'
+import { MerkleMountainRange } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Create MMR
@@ -271,7 +271,7 @@ const newRoot = mmr.rollUp(currentRoot, currentWidth, currentPeaks, newItemHashe
 ### Basic Blockchain Transaction Log
 
 ```typescript
-import { MerkleMountainRange } from 'merkletreejs'
+import { MerkleMountainRange } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 const txLog = new MerkleMountainRange(SHA256)

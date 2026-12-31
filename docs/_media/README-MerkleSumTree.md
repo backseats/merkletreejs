@@ -15,7 +15,7 @@ A specialized Merkle tree implementation that maintains sums of ranges, enabling
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
 
 The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
@@ -23,7 +23,7 @@ The examples below pass a hash function from [crypto-js](https://github.com/brix
 ## Quick Start
 
 ```typescript
-import { MerkleSumTree, Leaf } from 'merkletreejs'
+import { MerkleSumTree, Leaf } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Create leaves with ranges and data
@@ -197,7 +197,7 @@ MerkleSumTree.checkConsecutive(leaves) // Validates ranges
 ### Basic Usage
 
 ```typescript
-import { MerkleSumTree, Leaf } from 'merkletreejs'
+import { MerkleSumTree, Leaf } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Create consecutive range leaves

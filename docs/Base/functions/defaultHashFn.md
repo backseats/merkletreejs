@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [Base](../README.md) / defaultHashFn
+[@chonksxyz/merkletreejs](../../modules.md) / [Base](../README.md) / defaultHashFn
 
 # Function: defaultHashFn()
 

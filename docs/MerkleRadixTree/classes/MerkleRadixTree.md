@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [MerkleRadixTree](../README.md) / MerkleRadixTree
+[@chonksxyz/merkletreejs](../../modules.md) / [MerkleRadixTree](../README.md) / MerkleRadixTree
 
 # Class: MerkleRadixTree
 

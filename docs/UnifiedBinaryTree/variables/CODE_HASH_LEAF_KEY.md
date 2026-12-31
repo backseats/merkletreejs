@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / CODE\_HASH\_LEAF\_KEY
+[@chonksxyz/merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / CODE\_HASH\_LEAF\_KEY
 
 # Variable: CODE\_HASH\_LEAF\_KEY
 

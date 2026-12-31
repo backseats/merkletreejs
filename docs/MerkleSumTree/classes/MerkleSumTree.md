@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [MerkleSumTree](../README.md) / MerkleSumTree
+[@chonksxyz/merkletreejs](../../modules.md) / [MerkleSumTree](../README.md) / MerkleSumTree
 
 # Class: MerkleSumTree
 

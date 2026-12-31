@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / STEM\_SUBTREE\_WIDTH
+[@chonksxyz/merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / STEM\_SUBTREE\_WIDTH
 
 # Variable: STEM\_SUBTREE\_WIDTH
 

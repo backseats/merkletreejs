@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [functional](../README.md) / Proof
+[@chonksxyz/merkletreejs](../../modules.md) / [functional](../README.md) / Proof
 
 # Type Alias: Proof
 

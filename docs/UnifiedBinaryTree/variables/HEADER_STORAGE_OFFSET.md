@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / HEADER\_STORAGE\_OFFSET
+[@chonksxyz/merkletreejs](../../modules.md) / [UnifiedBinaryTree](../README.md) / HEADER\_STORAGE\_OFFSET
 
 # Variable: HEADER\_STORAGE\_OFFSET
 

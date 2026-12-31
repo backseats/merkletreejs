@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [MerkleMountainRange](../README.md) / MerkleMountainRange
+[@chonksxyz/merkletreejs](../../modules.md) / [MerkleMountainRange](../README.md) / MerkleMountainRange
 
 # Class: MerkleMountainRange
 

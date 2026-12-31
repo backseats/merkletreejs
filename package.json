@@ -1,5 +1,5 @@
 {
-  "name": "merkletreejs",
+  "name": "@chonksxyz/merkletreejs",
   "version": "0.7.5",
   "description": "Construct Merkle Trees and verify proofs",
   "main": "dist/index.js",
@@ -61,7 +61,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/merkletreejs/merkletreejs"
+    "url": "https://github.com/backseats/merkletreejs"
   },
   "keywords": [
     "merkle",
@@ -100,12 +100,15 @@
   },
   "license": {
     "type": "MIT",
-    "url": "https://github.com/merkletreejs/merkletreejs/blob/master/LICENSE"
+    "url": "https://github.com/backseats/merkletreejs/blob/master/LICENSE"
   },
   "bugs": {
-    "url": "https://github.com/merkletreejs/merkletreejs/issues"
+    "url": "https://github.com/backseats/merkletreejs/issues"
   },
-  "homepage": "https://github.com/merkletreejs/merkletreejs",
+  "homepage": "https://github.com/backseats/merkletreejs",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@noble/hashes": "^1.8.0",
     "@types/node": "^22.0.0",

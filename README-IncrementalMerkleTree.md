@@ -16,13 +16,15 @@ A fixed-depth Merkle tree implementation optimized for scenarios where you know 
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
+
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
 
 ## Quick Start
 
 ```typescript
-import { IncrementalMerkleTree } from 'merkletreejs'
+import { IncrementalMerkleTree } from '@chonksxyz/merkletreejs'
 import { poseidon } from 'circomlib' // Common in zero-knowledge applications
 
 // Create a binary tree with depth 4 (max 16 leaves)
@@ -163,7 +165,7 @@ const arity = tree.getArity()
 Returns the maximum number of leaves the tree can hold.
 
 ```typescript
-const maxLeaves = tree.getMaxLeaves() // depth^arity
+const maxLeaves = tree.getMaxLeaves() // arity ** depth
 ```
 
 #### `getLeaves()`
@@ -263,7 +265,7 @@ const computedRoot = tree.computeRoot()
 ### Voting System
 
 ```typescript
-import { IncrementalMerkleTree } from 'merkletreejs'
+import { IncrementalMerkleTree } from '@chonksxyz/merkletreejs'
 import { poseidon } from 'circomlib'
 
 // Create tree for up to 1024 voters (depth 10, binary)

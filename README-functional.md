@@ -7,7 +7,7 @@ A functional programming interface for merkletreejs that provides an intuitive, 
 - **Functional API**: Intuitive, functional interface inspired by viem
 - **Type Safety**: Full TypeScript support with proper type definitions
 - **Flexible Input**: Accepts strings, buffers, objects, and numbers as leaves
-- **Multiple Hash Functions**: Built-in support for SHA256 (default), keccak256, and custom hash functions
+- **Multiple Hash Functions**: SHA256 by default, or any hash function you pass, such as keccak256
 - **Proof Generation**: Easy proof creation and verification
 - **Tree Manipulation**: Add, remove, and update leaves
 - **Serialization**: Marshal/unmarshal trees and proofs to JSON
@@ -16,13 +16,13 @@ A functional programming interface for merkletreejs that provides an intuitive, 
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
 
 ## Quick Start
 
 ```typescript
-import { createMerkleTree, getHexRoot, getProof, verifyProof } from 'merkletreejs'
+import { createMerkleTree, getHexRoot, getProof, verifyProof } from '@chonksxyz/merkletreejs'
 
 // Create a simple Merkle tree
 const leaves = ['a', 'b', 'c', 'd']
@@ -38,7 +38,7 @@ console.log('Proof valid:', isValid) // true
 You can also import the original MerkleTree class if needed:
 
 ```typescript
-import { MerkleTree, createMerkleTree } from 'merkletreejs'
+import { MerkleTree, createMerkleTree } from '@chonksxyz/merkletreejs'
 
 // Using the functional API
 const functionalTree = createMerkleTree(['a', 'b', 'c'])
@@ -231,7 +231,7 @@ const proof = unmarshalProof(proofJson)
 The functional API uses **SHA256** as the default hash function. You can specify a custom hash function as the second parameter:
 
 ```typescript
-import { createMerkleTree } from 'merkletreejs'
+import { createMerkleTree } from '@chonksxyz/merkletreejs'
 
 // Default SHA256
 const tree = createMerkleTree(['a', 'b', 'c'])
@@ -272,7 +272,7 @@ const options = {
 ### Basic Usage
 
 ```typescript
-import { createMerkleTree, getHexRoot, getProof, verifyProof } from 'merkletreejs'
+import { createMerkleTree, getHexRoot, getProof, verifyProof } from '@chonksxyz/merkletreejs'
 
 // Create tree
 const leaves = ['a', 'b', 'c', 'd']
@@ -290,7 +290,7 @@ console.log('Valid:', isValid) // true
 ### Object Data
 
 ```typescript
-import { createMerkleTree, getHexRoot, getProof } from 'merkletreejs'
+import { createMerkleTree, getHexRoot, getProof } from '@chonksxyz/merkletreejs'
 
 const data = [
   { owner: "0x123...", handle: "alice" },
@@ -310,7 +310,7 @@ const bobProof = getProof(tree, bobHash)
 ### Advanced Options
 
 ```typescript
-import { createMerkleTree } from 'merkletreejs'
+import { createMerkleTree } from '@chonksxyz/merkletreejs'
 
 // Bitcoin-style tree with SHA256 (default hash function)
 const bitcoinTree = createMerkleTree(leaves, undefined, { 
@@ -337,7 +337,7 @@ const completeTree = createMerkleTree(leaves, undefined, {
 ### Tree Manipulation
 
 ```typescript
-import { createMerkleTree, addLeaf, addLeaves, removeLeaf, updateLeaf } from 'merkletreejs'
+import { createMerkleTree, addLeaf, addLeaves, removeLeaf, updateLeaf } from '@chonksxyz/merkletreejs'
 
 let tree = createMerkleTree(['a', 'b'])
 

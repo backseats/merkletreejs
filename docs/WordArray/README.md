@@ -1,8 +1,8 @@
-[**merkletreejs**](../README.md)
+[**@chonksxyz/merkletreejs**](../README.md)
 
 ***
 
-[merkletreejs](../modules.md) / WordArray
+[@chonksxyz/merkletreejs](../modules.md) / WordArray
 
 # WordArray
 

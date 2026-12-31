@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [functional](../README.md) / getHexLeaf
+[@chonksxyz/merkletreejs](../../modules.md) / [functional](../README.md) / getHexLeaf
 
 # Function: getHexLeaf()
 

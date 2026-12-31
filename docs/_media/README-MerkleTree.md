@@ -16,13 +16,15 @@ A comprehensive implementation of a Merkle Tree data structure for creating tamp
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
+
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
 
 ## Quick Start
 
 ```typescript
-import { MerkleTree } from 'merkletreejs'
+import { MerkleTree } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Create leaves (typically hashed data)
@@ -381,7 +383,7 @@ const multiProof = MerkleTree.getMultiProof(flatTree, [0, 2, 4])
 ### Basic Usage
 
 ```typescript
-import { MerkleTree } from 'merkletreejs'
+import { MerkleTree } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Prepare data
@@ -504,6 +506,8 @@ const tree = new MerkleTree(leaves, SHA256, {
 ## Performance Considerations
 
 - Use `complete: true` for better multi-proof performance
+- `addLeaf`, `addLeaves` and `updateLeaf` hash only the path from the leaf to the root. With `sortLeaves` or `complete` they build the whole tree again, and so does `removeLeaf`
+- `getProof(leaf)` and `getLeafIndex(leaf)` find the leaf through a map after the first lookups. Pass the index to `getProof(leaf, index)` when you have it
 - Sort pairs and leaves for consistent tree structure
 - Consider tree depth for large datasets
 - Use static methods when you don't need tree instance

@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [IncrementalMerkleTree](../README.md) / IncrementalMerkleTree
+[@chonksxyz/merkletreejs](../../modules.md) / [IncrementalMerkleTree](../README.md) / IncrementalMerkleTree
 
 # Class: IncrementalMerkleTree
 

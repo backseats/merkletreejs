@@ -15,13 +15,15 @@ A space-efficient tree data structure that combines the benefits of a radix tree
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
+
+The examples below pass a hash function from [crypto-js](https://github.com/brix/crypto-js). It is a separate package, so install it too: `npm install crypto-js`. With no hash function, the default is SHA-256.
 
 ## Quick Start
 
 ```typescript
-import { MerkleRadixTree } from 'merkletreejs'
+import { MerkleRadixTree } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 // Create tree
@@ -152,7 +154,7 @@ interface ProofItem {
 ### Basic Key-Value Operations
 
 ```typescript
-import { MerkleRadixTree } from 'merkletreejs'
+import { MerkleRadixTree } from '@chonksxyz/merkletreejs'
 import SHA256 from 'crypto-js/sha256'
 
 const tree = new MerkleRadixTree(SHA256)

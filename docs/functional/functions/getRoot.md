@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [functional](../README.md) / getRoot
+[@chonksxyz/merkletreejs](../../modules.md) / [functional](../README.md) / getRoot
 
 # Function: getRoot()
 

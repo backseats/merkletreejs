@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [sha256](../README.md) / sha256OfWords
+[@chonksxyz/merkletreejs](../../modules.md) / [sha256](../README.md) / sha256OfWords
 
 # Function: sha256OfWords()
 

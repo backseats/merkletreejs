@@ -1,8 +1,8 @@
-[**merkletreejs**](../README.md)
+[**@chonksxyz/merkletreejs**](../README.md)
 
 ***
 
-[merkletreejs](../modules.md) / index
+[@chonksxyz/merkletreejs](../modules.md) / index
 
 # index
 

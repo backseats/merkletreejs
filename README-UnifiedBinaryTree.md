@@ -16,13 +16,13 @@ A specialized binary tree implementation designed for Ethereum-style key-value s
 ## Installation
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
 
 ## Quick Start
 
 ```typescript
-import { UnifiedBinaryTree, getTreeKey, oldStyleAddressToAddress32 } from 'merkletreejs'
+import { UnifiedBinaryTree, getTreeKey, oldStyleAddressToAddress32 } from '@chonksxyz/merkletreejs'
 import { blake3 } from '@noble/hashes/blake3'
 
 // Create tree with BLAKE3 hash function
@@ -230,7 +230,7 @@ The tree uses a specific storage layout for Ethereum data:
 ### Basic Account Data Storage
 
 ```typescript
-import { UnifiedBinaryTree, getTreeKeyForBasicData, oldStyleAddressToAddress32 } from 'merkletreejs'
+import { UnifiedBinaryTree, getTreeKeyForBasicData, oldStyleAddressToAddress32 } from '@chonksxyz/merkletreejs'
 import { blake3 } from '@noble/hashes/blake3'
 
 const tree = new UnifiedBinaryTree(blake3)

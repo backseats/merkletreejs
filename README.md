@@ -10,9 +10,11 @@
 
 > Construct [Merkle Trees](https://en.wikipedia.org/wiki/Merkle_tree) and verify proofs in JavaScript.
 
+`@chonksxyz/merkletreejs` is a fork of [merkletreejs](https://github.com/merkletreejs/merkletreejs) by Miguel Mota. It has the same API. It is faster for lookups and leaf changes, has no dependencies, and fixes bugs that are in merkletreejs 0.6.0.
+
 [![License](http://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/miguelmota/merkletreejs/master/LICENSE)
 [![Documentation](https://img.shields.io/badge/documentation-latest-blue.svg)](https://github.com/miguelmota/merkletreejs/tree/master/docs)
-[![NPM version](https://badge.fury.io/js/merkletreejs.svg)](http://badge.fury.io/js/merkletreejs)
+[![NPM version](https://badge.fury.io/js/%40chonksxyz%2Fmerkletreejs.svg)](http://badge.fury.io/js/%40chonksxyz%2Fmerkletreejs)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 ## Contents
@@ -22,6 +24,8 @@
 - [Getting started](#Getting-started)
 - [Diagrams](#diagrams)
 - [Documentation](#documentation)
+- [Formal verification](#formal-verification)
+- [Third-party code](#third-party-code)
 - [Test](#test)
 - [FAQ](#faq)
 - [Notes](#notes)
@@ -31,28 +35,28 @@
 
 ## Install
 
-From [NPM](https://www.npmjs.com/package/merkletreejs):
+From [NPM](https://www.npmjs.com/package/@chonksxyz/merkletreejs):
 
 ```bash
-npm install merkletreejs
+npm install @chonksxyz/merkletreejs
 ```
 
 Import as ES6 module
 
 ```js
-import { MerkleTree } from 'merkletreejs'
+import { MerkleTree } from '@chonksxyz/merkletreejs'
 ```
 
 Import as path import
 
 ```js
-import { MerkleTree } from 'merkletreejs/MerkleTree'
+import { MerkleTree } from '@chonksxyz/merkletreejs/MerkleTree'
 ```
 
 Import as CommonJs
 
 ```js
-const { MerkleTree } = require('merkletreejs')
+const { MerkleTree } = require('@chonksxyz/merkletreejs')
 ```
 
 ### CDN
@@ -60,7 +64,7 @@ const { MerkleTree } = require('merkletreejs')
 Available on [jsDelivr](https://www.jsdelivr.com/) CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/merkletreejs@latest/merkletree.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@chonksxyz/merkletreejs@latest/merkletree.js"></script>
 ```
 
 The exported classes will be available on `window` object, e.g. `window.MerkleTree`
@@ -84,7 +88,7 @@ Any function that takes a `Buffer` and returns a `Buffer`, a `Uint8Array` or a h
 Construct tree, generate proof, and verify proof:
 
 ```js
-const { MerkleTree } = require('merkletreejs')
+const { MerkleTree } = require('@chonksxyz/merkletreejs')
 const SHA256 = require('crypto-js/sha256')
 
 const leaves = ['a', 'b', 'c'].map(x => SHA256(x))
@@ -141,6 +145,14 @@ Output:
 
 See [documentation](docs/MerkleTree/classes/MerkleTree.md) (under [docs/](docs/))
 
+## Formal verification
+
+[formal/](formal/) holds TLA+ proofs that `verify` and `verifyMultiProofWithFlags` accept only real proofs, and TLA+ checks of the SHA-256 block loop. [formal/README.md](formal/README.md) says what they cover and what they assume.
+
+## Third-party code
+
+The package has no dependencies. It includes code from `@noble/hashes`, `crypto-js` and `treeify`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Test
 
 ```bash
@@ -170,7 +182,7 @@ npm test
     Example import of other classes:
 
     ```js
-    import { MerkleMountainRange } from 'merkletreejs/MerkleMountainRange'
+    import { MerkleMountainRange } from '@chonksxyz/merkletreejs/MerkleMountainRange'
     ```
 
     Note: For Merkle Patricia Tree, see [`@ethereumjs/trie`](https://www.npmjs.com/package/@ethereumjs/trie).

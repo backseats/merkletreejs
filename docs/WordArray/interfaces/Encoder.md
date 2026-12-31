@@ -1,8 +1,8 @@
-[**merkletreejs**](../../README.md)
+[**@chonksxyz/merkletreejs**](../../README.md)
 
 ***
 
-[merkletreejs](../../modules.md) / [WordArray](../README.md) / Encoder
+[@chonksxyz/merkletreejs](../../modules.md) / [WordArray](../README.md) / Encoder
 
 # Interface: Encoder
 
